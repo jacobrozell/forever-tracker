@@ -102,9 +102,23 @@ h1{font-family:var(--display);font-size:clamp(30px,6vw,46px);line-height:1.05;ma
 .tt-nav a.on{color:#ffd100}
 .tt-nav a span{color:#9d9d9d;font-size:12px}
 .tp-pop .druid{color:#ff7c0a}.tp-pop .paladin{color:#f48cba}.tp-pop .shaman{color:#3f9bff}.tp-pop .priest{color:#f2f2f2}.tp-pop .warlock{color:#8788ee}.tp-pop .hunter{color:#aad372}.tp-pop .mage{color:#3fc7eb}.tp-pop .warrior{color:#c69b6d}.tp-pop .rogue{color:#fff468}
-main{padding-block:24px 56px}
-main .inner{display:grid;gap:44px}
-section{scroll-margin-top:52px;display:grid;gap:12px;min-width:0}
+main{padding-block:16px 48px}
+main .inner{display:grid;gap:22px}
+section{scroll-margin-top:52px;display:grid;gap:10px;min-width:0}
+.board{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.board{grid-template-columns:1fr}}
+.ledger{border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden}
+.ledger>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;font-family:var(--display);font-size:18px;background:var(--head);color:var(--headInk)}
+.ledger>summary::-webkit-details-marker{display:none}
+.ledger>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .15s;flex:none}
+.ledger[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.ledger .ledger-body{display:grid;gap:22px;padding:14px}
+.roster-details{border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.roster-details>summary{list-style:none;cursor:pointer;padding:10px 14px;font-size:14px;font-weight:700;color:var(--muted)}
+.roster-details>summary::-webkit-details-marker{display:none}
+.roster-details>summary:hover{color:var(--gold)}
+.roster-details[open]>summary{border-bottom:1px solid var(--line);color:var(--ink)}
+.roster-details .sheet{border:0;border-radius:0}
 .sh{display:grid;gap:4px;justify-items:start}
 h2{font-family:var(--display);font-size:26px;line-height:1.1;margin:0}
 .sh p{margin:0;color:var(--muted);font-size:14px;max-width:60ch}
@@ -150,18 +164,39 @@ td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
 .glinks a{font-weight:500;text-decoration:none}
 .glinks a:hover,.glinks a:focus-visible{text-decoration:underline}
 .legend{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
-/* next up */
-.next{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-.nx{align-content:start;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:10px;min-width:0;border-top:3px solid var(--cc)}
-.nx header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.nx header b{font-weight:700;font-size:16px;color:var(--cc)}
-.nx header span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.nx ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.nx li{display:grid;gap:3px;font-size:14px}
-.nx li .row{display:flex;justify-content:space-between;gap:8px}
+/* next up — compact quest log rows */
+.next{display:grid;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.nx{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);border-left:3px solid var(--cc);min-width:0}
+.nx:first-child{border-top:0}
+.nx header{display:contents}
+.nx header b{font-weight:700;font-size:15px;color:var(--cc)}
+.nx header span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;justify-self:end}
+.nx .nx-body{grid-column:2;display:grid;gap:4px;min-width:0}
+.nx ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.nx li{font-size:13px;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+.nx li .row{display:contents}
 .nx li .row span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .nx li.done{color:var(--good)}
-.nx .train{font-size:13px;color:var(--gold)}
+.nx .train{font-size:12px;color:var(--gold)}
+.nx .nx-go{grid-column:3;grid-row:1/span 3;align-self:center;font:inherit;font-size:12px;font-weight:700;color:var(--gold);background:transparent;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:4px;padding:5px 8px;cursor:pointer;white-space:nowrap}
+.nx .nx-go:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+@media (max-width:640px){.nx{grid-template-columns:1fr auto}.nx .nx-body{grid-column:1/-1}.nx header span{justify-self:start}.nx .nx-go{grid-column:2;grid-row:1}}
+/* flight paths — taxi board */
+.flights{display:grid;gap:10px}
+.fp-stats{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--muted)}
+.fp-stats b{color:var(--gold);font-variant-numeric:tabular-nums}
+.fp-wrap{overflow:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel);scrollbar-width:thin}
+.fpt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.fpt th,.fpt td{padding:6px 8px;border-top:1px solid var(--line);text-align:center;white-space:nowrap}
+.fpt thead th{background:var(--head);color:var(--headInk);font-family:var(--display);font-weight:500;position:sticky;top:0;z-index:1}
+.fpt th.fp-node{text-align:left;min-width:160px;position:sticky;left:0;background:var(--panel);z-index:2;font-weight:600}
+.fpt thead th.fp-node{background:var(--head);z-index:3}
+.fpt th.fp-char{min-width:52px;font-size:12px}
+.fpt tr.fp-cont td{background:color-mix(in srgb,var(--gold) 10%,var(--panel));color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:5px 8px}
+.fpt td.fp-yes{color:#1eff00;font-weight:700}
+.fpt td.fp-no{color:var(--muted);opacity:.45}
+.fpt tbody tr:hover td{background:color-mix(in srgb,var(--gold) 6%,transparent)}
+.fpt tbody tr:hover th.fp-node{background:color-mix(in srgb,var(--gold) 8%,var(--panel))}
 /* legacy */
 .lhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
 .score{font-family:var(--display);font-size:38px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -363,10 +398,14 @@ footer a:hover,footer a:focus-visible{text-decoration:underline}
 .qmeta{margin:0}
 .qready{font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .qr{font-size:12px;color:var(--gold)}
-.stand{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:14px}
-.stand-card{display:grid;gap:5px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--cc);border-radius:6px}
-.stand-card b{font-family:var(--display);font-weight:500;color:var(--cc)}
-.stand-card small{color:var(--muted);font-size:13px}
+.stand{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin-top:0}
+.stand-card{display:grid;gap:3px;padding:10px 12px;background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 12%,var(--panel)),var(--panel));border:1px solid var(--line);border-top:3px solid var(--cc);border-radius:4px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--gold) 18%,transparent);min-width:0}
+.stand-card b{font-family:var(--display);font-weight:500;color:var(--cc);font-size:17px}
+.stand-card .stand-meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px}
+.stand-card .stand-zone{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stand-card small{color:var(--muted);font-size:12px}
+.stand-card .stand-fps{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
+.stand-card:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
 .glist,.rlist{list-style:none;margin:0;padding:0 0 8px}
 .glist li{display:grid;grid-template-columns:92px 1fr;gap:2px 12px;padding:7px 14px;border-top:1px solid var(--line);align-items:baseline}
 .glist li span{color:var(--muted);font-size:13px}
@@ -567,7 +606,7 @@ body[data-view="char"] #mats .card.match,body[data-view="char"] #skGrid .sk.matc
     <div class="mast-copy">
       <span class="eyebrow">Alliance · WoW: Forever</span>
       <h1>Main Roster &amp; Professions</h1>
-      <p>Open a character for their build, materials, and gear. Account gold, bags, and addons stay on this page. Legacy points are at the bottom.</p>
+      <p>Pick a character like the select screen. Journeys, flight paths, and next steps sit beside the roster — gold and bags fold under Ledger.</p>
       <p class="fresh" id="fresh"></p>
       <p class="fresh" id="playedTotal"></p>
     </div>
@@ -605,23 +644,38 @@ body[data-view="char"] #mats .card.match,body[data-view="char"] #skGrid .sk.matc
   </div>
 
   <section id="roster" data-home>
-    <div class="sh"><h2>Roster</h2><p>Update levels and skills as you play. Everything else on the page follows along.</p></div>
-    <div class="legend"><span class="tag g">Gathering</span><span class="tag c">Crafting</span><span><span class="todo">Not learned</span> planned, not trained yet</span><span><span class="rchip tank">2 Tanks</span> <span class="rchip heal">2 Healers</span> <span class="rchip dps">5 DPS</span></span></div>
-    <div class="sheet roster">
-      <table>
-        <thead><tr><th>Character</th><th>Level</th><th>Role</th><th>Last seen</th><th>Gathering</th><th>Crafting</th><th>Notes</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-    </div>
-    <div class="scanbar"><span>Levels, zones and skills were last filled in from the addon scan on Nov 12. Anything you type here overrides them.</span><button type="button" id="useScan">Reset to scan values</button></div>
-    <p class="hint">The bar under each level fills toward 25, and under each crafting skill toward 150. Guide links open Warcraft Tavern. Keg Kenobi can tank in a pinch, and Leif can go bear. Respecs cost gold (about 1g for the first, then more), so each character plans at most one.</p>
+    <div class="sh"><h2>Character select</h2><p>Tap a name for build, journey, and gear. Levels update from the addon scan.</p></div>
+    <div class="legend"><span class="tag g">Gathering</span><span class="tag c">Crafting</span><span><span class="rchip tank">2 Tanks</span> <span class="rchip heal">2 Healers</span> <span class="rchip dps">5 DPS</span></span></div>
     <div class="stand" id="stand"></div>
+    <details class="roster-details">
+      <summary>Edit levels, skills, and notes</summary>
+      <div class="sheet roster">
+        <table>
+          <thead><tr><th>Character</th><th>Level</th><th>Role</th><th>Last seen</th><th>Gathering</th><th>Crafting</th><th>Notes</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="scanbar"><span>Levels, zones and skills were last filled in from the addon scan on Nov 12. Anything you type here overrides them.</span><button type="button" id="useScan">Reset to scan values</button></div>
+      <p class="hint">The bar under each level fills toward 25, and under each crafting skill toward 150. Keg Kenobi can tank in a pinch, and Leif can go bear.</p>
+    </details>
   </section>
 
-  <section id="next" data-home>
-    <div class="sh"><h2>Next up</h2><p>What each character still needs for the 15-point goal, closest first.</p></div>
-    <div class="next" id="nextUp"></div>
-  </section>
+  <div class="board" data-home>
+    <section id="next" data-home>
+      <div class="sh"><h2>Journeys</h2><p>Closest to the 15-point goal first. Open a character for the full route.</p></div>
+      <div class="next" id="nextUp"></div>
+    </section>
+    <section id="flights" data-home>
+      <div class="sh"><h2>Flight paths</h2><p>Unlocked taxis from AllTheThings. Green means that character can fly there.</p></div>
+      <div class="fp-stats" id="fpStats"></div>
+      <div class="fp-wrap"><table class="fpt" id="fpTable"><thead></thead><tbody></tbody></table></div>
+      <p class="hint">Log into a character and talk to a flight master to teach the node. Keg Kenobi and Sneaky Gnomes show up after their first AllTheThings save.</p>
+    </section>
+  </div>
+
+  <details class="ledger" data-home id="ledger">
+    <summary>Ledger · gold, auction, bags, addons, Legacy</summary>
+    <div class="ledger-body">
 
   <section id="builds" data-char>
     <div class="sh"><h2>Talent build</h2><p>Points to spend while leveling. The links open the Warcraft Tavern guide for the full tree.</p></div>
@@ -867,6 +921,8 @@ body[data-view="char"] #mats .card.match,body[data-view="char"] #skGrid .sk.matc
     </div>
     <p class="hint">Each milestone counts once per class or profession, account-wide. The highlighted column is the 15-point goal. Gathering professions don't earn points. Rewards come from Innkeeper Wiley in Ratchet.</p>
   </section>
+    </div>
+  </details>
 
 </div>
 </main>
@@ -9786,19 +9842,23 @@ function bars(){
   });
 }
 
-/* Next up */
+/* Next up / journeys */
 function nextUp(){
   const list=[...chars].sort((a,b)=>lvlOf(b)-lvlOf(a));
+  const esc=s=>String(s).replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
   document.getElementById("nextUp").innerHTML=list.map(c=>{
     const l=lvlOf(c), ci=craftIdx(c);
+    const step=(typeof ROUTES!=="undefined"&&ROUTES[c.id]&&ROUTES[c.id][0])||null;
     const items=[];
     items.push(l>=25?`<li class="done"><div class="row"><span>Level 25 done</span><span>✓</span></div></li>`
-      :`<li><div class="row"><span>Reach level 25</span><span>${25-l} to go</span></div><span class="mini"><i style="width:${pct(l,25)}%"></i></span></li>`);
+      :`<li><div class="row"><span>Reach level 25</span><span>${25-l} to go</span></div></li>`);
     if(ci>=0){const s=skillOf(c,ci), n=c.p[ci][0];
       items.push(s>=150?`<li class="done"><div class="row"><span>${n} 150 done</span><span>✓</span></div></li>`
-        :`<li><div class="row"><span>${n} to 150</span><span>${s} / 150</span></div><span class="mini"><i style="width:${pct(s,150)}%"></i></span></li>`)}
+        :`<li><div class="row"><span>${n} to 150</span><span>${s}/150</span></div></li>`)}
+    if(step) items.push(`<li><div class="row"><span>${esc(step[0])}</span><span></span></div></li>`);
     const train=c.p.filter(p=>p&&p[2]&&p[3]!=="Optional").map(p=>p[0]);
-    return `<div class="nx" style="--cc:var(--${c.k})"><header><b>${c.short}</b><span>Lv ${l} ${c.cls}</span></header><ul>${items.join("")}</ul>${train.length?`<span class="train">Train ${train.join(" and ")}</span>`:""}</div>`}).join("");
+    return `<div class="nx" style="--cc:var(--${c.k})"><header><b>${esc(c.short)}</b><span>Lv ${l}</span></header><div class="nx-body"><ul>${items.join("")}</ul>${train.length?`<span class="train">Train ${esc(train.join(" and "))}</span>`:""}</div><button type="button" class="nx-go" data-open="${c.id}">Route</button></div>`;
+  }).join("");
 }
 
 /* Legacy tracker */
@@ -10237,22 +10297,55 @@ function rRender(){
 function standRender(){
   const host=document.getElementById("stand");
   if(!host||!GENERATED.scan) return;
-  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  const fps=GENERATED.flights?.chars||{};
   host.innerHTML=chars.map(c=>{
     const s=GENERATED.scan[c.id], g=GENERATED.chars?.[c.id];
-    if(!s&&!g) return "";
-    const xp=s?s[2]:0, max=s?s[3]:0, rest=s?s[4]:0;
-    const bags=s&&s[1]?`${s[0]}/${s[1]}`:"—";
-    const done=(GENERATED.quests?.[c.id]||[]).reduce((n,z)=>n+z[1].length,0);
-    const log=(GENERATED.log?.[c.id]||[]).reduce((n,z)=>n+z[1].length,0);
-    const ilvl=GENERATED.gear?.[c.id]?.[0];
-    return `<article class="stand-card" style="--cc:var(--${c.k})"><button type="button" class="openchar" data-open="${c.id}" style="color:var(--${c.k})"><b>${esc(c.short)}</b></button><span>Lv ${lvlOf(c)}</span><span class="mini"><i style="width:${max?Math.round(xp/max*100):0}%"></i></span><small>${xp.toLocaleString()} / ${(max||0).toLocaleString()} xp${rest?` · ${rest.toLocaleString()} rested`:""}</small><small>${g?fmt(g.gold):"—"} · bags ${bags}</small><small>${playedShort(g?.played)} played${ilvl?` · ilvl ${ilvl}`:""}</small><small>${done} done · ${log} in log</small></article>`;
+    const xp=s?s[2]:0, max=s?s[3]:0;
+    const zone=g?(g.sub?`${g.zone} · ${g.sub}`:g.zone):(c.zone||"Not scanned");
+    const nFp=(fps[c.id]||[]).length;
+    const cls=esc(c.cls);
+    return `<article class="stand-card" style="--cc:var(--${c.k})"><button type="button" class="openchar" data-open="${c.id}" style="color:var(--${c.k})"><b>${esc(c.short)}</b></button><div class="stand-meta"><span>Lv ${lvlOf(c)} ${cls}</span><span class="stand-fps">${nFp?`${nFp} flights`:"No flights"}</span></div><span class="mini"><i style="width:${max?Math.round(xp/max*100):0}%"></i></span><span class="stand-zone" title="${esc(zone)}">${esc(zone)}</span><small>${g?fmt(g.gold):"—"} · ${playedShort(g?.played)}</small></article>`;
   }).join("");
+}
+function flightsRender(){
+  const table=document.getElementById("fpTable");
+  const stats=document.getElementById("fpStats");
+  if(!table||!stats) return;
+  const data=GENERATED.flights;
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  if(!data||!data.nodes||!data.nodes.length){
+    stats.textContent="";
+    table.querySelector("thead").innerHTML="";
+    table.querySelector("tbody").innerHTML=`<tr><td>No flight path data yet. Install AllTheThings and log into each character.</td></tr>`;
+    return;
+  }
+  const who=chars.filter(c=>GENERATED.chars?.[c.id]||(data.chars[c.id]||[]).length);
+  const cols=who.length?who:chars.slice(0,7);
+  let unlocked=0, total=0;
+  for(const c of cols){const set=new Set(data.chars[c.id]||[]); total+=data.nodes.length; unlocked+=data.nodes.filter(n=>set.has(n[0])).length}
+  stats.innerHTML=`<span><b>${unlocked}</b> / ${total} character-nodes</span><span><b>${data.nodes.length}</b> paths tracked</span>`;
+  table.querySelector("thead").innerHTML=`<tr><th class="fp-node">Flight master</th>${cols.map(c=>`<th class="fp-char"><button type="button" class="openchar" data-open="${c.id}" style="color:var(--${c.k})">${esc(c.short)}</button></th>`).join("")}</tr>`;
+  const groups=[["EK","Eastern Kingdoms"],["Kalimdor","Kalimdor"]];
+  const body=[];
+  for(const [key,label] of groups){
+    const nodes=data.nodes.filter(n=>n[2]===key);
+    if(!nodes.length) continue;
+    body.push(`<tr class="fp-cont"><td colspan="${cols.length+1}">${label}</td></tr>`);
+    for(const [id,name] of nodes){
+      body.push(`<tr><th class="fp-node">${esc(name)}</th>${cols.map(c=>{
+        const yes=(data.chars[c.id]||[]).includes(id);
+        return `<td class="${yes?"fp-yes":"fp-no"}" title="${esc(c.short)} · ${esc(name)}">${yes?"●":"·"}</td>`;
+      }).join("")}</tr>`);
+    }
+  }
+  table.querySelector("tbody").innerHTML=body.join("");
 }
 qRender();
 gRender();
 rRender();
 standRender();
+flightsRender();
 const recWord={o:"Orange",y:"Yellow",gr:"Green",gy:"Grey"};
 document.getElementById("skGrid").innerHTML=SK.map(s=>{const c=chars.find(x=>x.id===s.id);
   const profs=s.profs.length?`<ul class="sk-profs">${s.profs.map(([n,v,max,est,t])=>{const num=typeof v==="number"?v:parseInt(String(v).replace("~",""),10);
@@ -10337,7 +10430,7 @@ const legacyN=()=>all.filter(isOn).length;
 const crafters=()=>chars.filter(c=>craftIdx(c)>=0);
 const daysTo=d=>Math.max(0,Math.ceil((d-new Date())/864e5));
 const current=()=>scanned().sort((a,b)=>SCAN[b.id][7]-SCAN[a.id][7])[0];
-const SHORT={roster:"Roster",next:"Next up",gold:"Gold & mail",market:"Auction House",bags:"Bags",addons:"Addons",legacy:"Legacy"};
+const SHORT={roster:"Select",next:"Journeys",flights:"Flights",gold:"Gold & mail",market:"Auction House",bags:"Bags",addons:"Addons",legacy:"Legacy"};
 const sections=[...document.querySelectorAll("main section[data-home]")].map(s=>[s.id,s.querySelector("h2").textContent,SHORT[s.id]||s.querySelector("h2").textContent]);
 let secOn=sections[0][0];
 
@@ -10391,7 +10484,7 @@ const POP={
  alts:()=>`<p class="tt-h">Alts <small>${chars.length} characters</small></p>`+
   [...chars].sort((a,b)=>lvlOf(b)-lvlOf(a)).map(c=>{const s=SCAN[c.id];
    return line(`${nm(c)} <span class="tt-dim">${lvlOf(c)} ${c.cls}</span>`,s?`<span class="tt-dim">${playedShort(GENERATED.chars?.[c.id]?.played)}</span>`:`<span class="tt-dim">not scanned</span>`)}).join("")+
-  line("Account",playedShort(accountPlayed()))+link("roster","Roster"),
+  line("Account",playedShort(accountPlayed()))+link("roster","Roster")+link("flights","Flight paths"),
  clock:()=>{const d=daysTo(RAIDS);return `<p class="tt-h">${new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})} <small>${new Date().toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})}</small></p>`+
   line("First raids open",`Dec 9 · ${d?`${d} days`:"now"}`,"tt-y")+line("Last addon scan",`<span class="tt-dim">${new Date((GENERATED.latestLogout||0)*1000).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span>`)+
   `<p class="tt-note">Log out or /reload in game, run tools/refresh.bat, then click Reset to scan values.</p>${link("gold","Costs and dates")}`}
@@ -10487,7 +10580,12 @@ function renderRoute(c){
   const steps=ROUTES[c.id]||[];
   const left=Math.max(0,25-lvlOf(c));
   const esc=s=>String(s).replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
-  body.innerHTML=`<div class="route-top"><p>${left?`${left} levels to 25.`:"Level 25 is done."} ${esc(c.zone||"No zone scanned")}.</p><a href="${T}${c.rl[5]}/" target="_blank" rel="noopener">Leveling guide ↗</a></div><ol class="tsteps route">${steps.map(([title,text],i)=>`<li class="${i===0?"now":""}"><span class="n">${i+1}</span><span><b>${esc(title)}</b><span class="src">${esc(text)}</span></span></li>`).join("")}</ol>`;
+  const flight=GENERATED.flights;
+  const have=new Set(flight?.chars?.[c.id]||[]);
+  const nodes=(flight?.nodes||[]).filter(n=>have.has(n[0]));
+  const missing=(flight?.nodes||[]).filter(n=>!have.has(n[0])).slice(0,6);
+  const fpHtml=flight?`<div class="route-flights"><p class="hint"><b>${nodes.length}</b> flight path${nodes.length===1?"":"s"} unlocked.${missing.length?` Still missing ${missing.map(n=>esc(n[1].split(",")[0])).join(", ")}${flight.nodes.length-nodes.length>6?"…":""}.`:""}</p></div>`:"";
+  body.innerHTML=`<div class="route-top"><p>${left?`${left} levels to 25.`:"Level 25 is done."} ${esc(c.zone||"No zone scanned")}.</p><a href="${T}${c.rl[5]}/" target="_blank" rel="noopener">Leveling guide ↗</a></div>${fpHtml}<ol class="tsteps route">${steps.map(([title,text],i)=>`<li class="${i===0?"now":""}"><span class="n">${i+1}</span><span><b>${esc(title)}</b><span class="src">${esc(text)}</span></span></li>`).join("")}</ol>`;
 }
 function renderBuild(c){
   const b=BUILDS[c.id]||{};
@@ -10556,8 +10654,11 @@ function showHome(id){
   document.body.dataset.view="home";
   charId="";
   document.querySelectorAll("[data-char]").forEach(s=>s.classList.remove("show"));
+  const ledgerIds=new Set(["gold","market","bags","addons","legacy"]);
+  const ledger=document.getElementById("ledger");
+  if(ledger&&ledgerIds.has(id)) ledger.open=true;
   const el=id&&document.getElementById(id);
-  if(el&&el.hasAttribute("data-home")) el.scrollIntoView();
+  if(el&&(el.hasAttribute("data-home")||ledgerIds.has(id))) el.scrollIntoView();
   tpUpdate();
 }
 function showChar(id,pivot){
@@ -10608,8 +10709,10 @@ function route(){
 document.getElementById("charBack").onclick=()=>{location.hash="roster"};
 document.getElementById("rows").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/build`});
 document.getElementById("stand").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/build`});
+document.getElementById("nextUp").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/route`});
+document.getElementById("fpTable").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/build`});
 addEventListener("hashchange",route);
-function refresh(){bars();nextUp();legacy();plRender();tpUpdate();standRender();paintPlayed();if(charId)showChar(charId,charPivot)}
+function refresh(){bars();nextUp();legacy();plRender();tpUpdate();standRender();flightsRender();paintPlayed();if(charId)showChar(charId,charPivot)}
 refresh();
 const savedPreset=presetOn();
 if(savedPreset){
