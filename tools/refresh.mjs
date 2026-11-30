@@ -378,6 +378,40 @@ function loadSuffixNames(root) {
   return names;
 }
 
+function auctionChunks(text, dbAt) {
+  // Older builds: ["PvE"] = "<cbor>". Newer: ["PvE Alliance"] = { "<cbor>", "<cbor>", ... }.
+  const keyRe = /\["PvE[^"\]]*"\]\s*=\s*/g;
+  keyRe.lastIndex = Math.max(dbAt, 0);
+  const hit = keyRe.exec(text);
+  if (!hit) return [];
+  let i = hit.index + hit[0].length;
+  while (i < text.length && /\s/.test(text[i])) i++;
+  const chunks = [];
+  if (text[i] === '"' || text[i] === "'") {
+    chunks.push(luaQuoted(text, i));
+    return chunks;
+  }
+  if (text[i] !== "{") return [];
+  i++;
+  while (i < text.length) {
+    while (i < text.length && /[\s,]/.test(text[i])) i++;
+    if (text[i] === "}") break;
+    if (text[i] !== '"' && text[i] !== "'") break;
+    const start = i;
+    const blob = luaQuoted(text, i);
+    chunks.push(blob);
+    i = start + 1;
+    let esc = false;
+    for (; i < text.length; i++) {
+      const c = text[i];
+      if (esc) { esc = false; continue; }
+      if (c === "\\") { esc = true; continue; }
+      if (c === text[start]) { i++; break; }
+    }
+  }
+  return chunks;
+}
+
 function loadAuction(savedDir, idToName) {
   const file = path.join(savedDir, "Auctionator.lua");
   const empty = { book: new Map(), at: 0, count: 0, day: 0 };
@@ -385,12 +419,14 @@ function loadAuction(savedDir, idToName) {
   const text = fs.readFileSync(file, "latin1");
   const at = Number((text.match(/\["TimeOfLastBrowseScan"\] = (\d+)/) || [])[1] || 0);
   const dbAt = text.indexOf("AUCTIONATOR_PRICE_DATABASE");
-  const mark = text.indexOf('["PvE"] = "', dbAt);
-  if (mark < 0) return empty;
-  const blob = luaQuoted(text, text.indexOf('"', mark + 10));
-  let db;
-  try { db = cbor(Buffer.from(blob, "latin1")); }
-  catch { return empty; }
+  const chunks = auctionChunks(text, dbAt);
+  if (!chunks.length) return empty;
+  const db = {};
+  for (const blob of chunks) {
+    try { Object.assign(db, cbor(Buffer.from(blob, "latin1"))); }
+    catch { /* skip a bad chunk */ }
+  }
+  if (!Object.keys(db).length) return empty;
   const ids = new Set();
   for (const key of Object.keys(db)) {
     if (/^\d+$/.test(key)) ids.add(Number(key));
@@ -878,6 +914,73 @@ function buildRep(dir) {
   return byChar;
 }
 
+// Alliance taxi nodes we care about for leveling. Continent guessed from the name.
+const FLIGHT_FOCUS = [2, 4, 5, 6, 7, 8, 12, 14, 16, 19, 26, 27, 28, 31, 32, 33, 37, 39, 41, 43, 45, 66, 67];
+
+function flightContinent(name) {
+  if (/Teldrassil|Darkshore|Ashenvale|Stonetalon|Desolace|Dustwallow|Theramore|Feralas|Tanaris|Barrens|Thousand Needles|Silithus|Un'Goro|Felwood|Moonglade|Winterspring|Azshara|Durotar|Mulgore|Orgrimmar|Thunder Bluff/i.test(name)) return "Kalimdor";
+  return "EK";
+}
+
+function buildFlights(dir) {
+  const empty = { nodes: [], chars: {} };
+  const file = path.join(dir, "AllTheThings.lua");
+  if (!fs.existsSync(file)) return empty;
+  const text = fs.readFileSync(file, "utf8");
+  const names = new Map();
+  const nameBlock = text.match(/\["LocalizedFlightPathNames"\] = \{([\s\S]*?)\n\}/);
+  if (nameBlock) {
+    let idx = 1;
+    for (const line of nameBlock[1].split("\n")) {
+      const t = line.trim();
+      if (!t) continue;
+      const keyed = t.match(/^\[(\d+)\]\s*=\s*"((?:\\.|[^"\\])*)",?$/);
+      if (keyed) {
+        names.set(Number(keyed[1]), JSON.parse(`"${keyed[2]}"`));
+        continue;
+      }
+      if (t === "nil," || t === "nil") { idx++; continue; }
+      const q = t.match(/^"((?:\\.|[^"\\])*)",?$/);
+      if (q) { names.set(idx, JSON.parse(`"${q[1]}"`)); idx++; continue; }
+      idx++;
+    }
+  }
+  const byName = new Map();
+  const re = /\["Player-[^"]+"\] = \{/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const start = m.index;
+    const nextPlayer = text.indexOf('\n["Player-', start + 10);
+    const accountWide = text.indexOf("\nATTAccountWide", start + 10);
+    let end = text.length;
+    if (nextPlayer > 0) end = Math.min(end, nextPlayer);
+    if (accountWide > 0) end = Math.min(end, accountWide);
+    const chunk = text.slice(start, end);
+    const name = (chunk.match(/\["name"\] = "([^"]+)"/) || [])[1];
+    if (!name) continue;
+    const fp = chunk.match(/\["FlightPaths"\] = \{([\s\S]*?)\}/);
+    const ids = fp ? [...fp[1].matchAll(/\[(\d+)\]\s*=\s*1/g)].map(x => Number(x[1])) : [];
+    const played = Number((chunk.match(/\["lastPlayed"\] = (\d+)/) || [])[1] || 0);
+    const prev = byName.get(name);
+    if (!prev || ids.length > prev.ids.length || (ids.length === prev.ids.length && played >= prev.played)) {
+      byName.set(name, { ids, played });
+    }
+  }
+  const chars = {};
+  const seen = new Set(FLIGHT_FOCUS);
+  for (const [id, name] of ROSTER) {
+    const hit = byName.get(name);
+    const ids = hit ? [...new Set(hit.ids)].sort((a, b) => a - b) : [];
+    chars[id] = ids;
+    for (const fp of ids) seen.add(fp);
+  }
+  const nodes = [...seen]
+    .filter(id => names.has(id) && !/^zzOLD/i.test(names.get(id)))
+    .sort((a, b) => a - b)
+    .map(id => [id, names.get(id), flightContinent(names.get(id))]);
+  return { nodes, chars };
+}
+
 function build(dir, priceBook) {
   const characters = load(dir, "DataStore_Characters.lua");
   const ids = load(dir, "DataStore.lua");
@@ -1061,8 +1164,19 @@ function build(dir, priceBook) {
     log: buildLog(dir, idToName),
     gear: buildGear(dir),
     rep: buildRep(dir),
+    flights: buildFlights(dir),
     chars, scan, gold, bags, inv,
   };
+}
+
+function keepPriorAuction(generated, html) {
+  if (generated.auction?.at) return generated;
+  let prior;
+  try { prior = readGenerated(html); } catch { return generated; }
+  if (!prior.auction?.at) return generated;
+  generated.auction = prior.auction;
+  generated.prices = { ...(prior.prices || {}), ...(generated.prices || {}) };
+  return generated;
 }
 
 function js(value) {
@@ -1232,7 +1346,7 @@ if (ahOnly) {
   process.exit(0);
 }
 
-const generated = build(dir, harvestPrices(html));
+const generated = keepPriorAuction(build(dir, harvestPrices(html)), html);
 
 if (dry) {
   for (const [id, name] of ROSTER) {
