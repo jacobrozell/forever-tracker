@@ -398,14 +398,41 @@ footer a:hover,footer a:focus-visible{text-decoration:underline}
 .qmeta{margin:0}
 .qready{font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .qr{font-size:12px;color:var(--gold)}
-.stand{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin-top:0}
-.stand-card{display:grid;gap:3px;padding:10px 12px;background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 12%,var(--panel)),var(--panel));border:1px solid var(--line);border-top:3px solid var(--cc);border-radius:4px;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--gold) 18%,transparent);min-width:0}
-.stand-card b{font-family:var(--display);font-weight:500;color:var(--cc);font-size:17px}
-.stand-card .stand-meta{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:13px}
-.stand-card .stand-zone{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stand-card small{color:var(--muted);font-size:12px}
-.stand-card .stand-fps{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
-.stand-card:hover{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+/* WoW login-style character select */
+.login{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px;align-items:stretch;min-height:420px}
+@media (max-width:800px){.login{grid-template-columns:1fr;min-height:0}}
+.login-list{display:flex;flex-direction:column;gap:0;background:#120d09;border:1px solid #5c4720;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px #2a1c10}
+.login-row{appearance:none;width:100%;text-align:left;font:inherit;color:#efe4d0;background:transparent;border:0;border-bottom:1px solid #2b2116;padding:12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px 12px;align-items:center;cursor:pointer}
+.login-row:last-child{border-bottom:0}
+.login-row:hover,.login-row:focus-visible{background:#1c140e;outline:none}
+.login-row[aria-selected="true"]{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 28%,#1c140e),#1c140e);box-shadow:inset 3px 0 0 var(--cc)}
+.login-face{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--cc) 55%,#fff),var(--cc));border:2px solid #e3b04b;color:#1a120c;font-family:var(--display);font-size:18px;font-weight:700}
+.login-row b{display:block;font-family:var(--display);font-weight:500;font-size:17px;color:var(--cc);line-height:1.1}
+.login-row span{display:block;font-size:12px;color:#cbb892}
+.login-preview{display:grid;align-content:center;justify-items:center;gap:14px;padding:28px 20px;background:radial-gradient(ellipse at 50% 20%,#2a1c12,#120d09 70%);border:1px solid #5c4720;border-radius:6px;color:#f6e7c8;text-align:center;box-shadow:inset 0 0 0 1px #2a1c10}
+.login-preview .face{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--cc) 55%,#fff),var(--cc));border:3px solid #e3b04b;box-shadow:0 0 0 6px #2a1c10;color:#1a120c}
+.login-preview .face b{font-family:var(--display);font-size:36px;line-height:1}
+.login-preview .face span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.login-preview h3{margin:0;font-family:var(--display);font-weight:500;font-size:28px;color:#f3d48a}
+.login-preview p{margin:0;color:#cbb892;max-width:36ch}
+.login-preview .enter{font:inherit;font-weight:700;font-size:15px;color:#1a120c;background:linear-gradient(#f0d078,#c9962a);border:1px solid #8d6b34;border-radius:4px;padding:10px 28px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.login-preview .enter:hover{filter:brightness(1.06)}
+.login-preview .enter:focus-visible{outline:2px solid #ffd100;outline-offset:2px}
+.totals{display:grid;gap:10px}
+.totals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.totals .stat{border-top:3px solid var(--gold)}
+.char-stage{display:none}
+body[data-view="char"] .char-stage{display:block}
+#charShell{position:sticky;top:calc(env(safe-area-inset-top,0px) + 41px);z-index:15;background:var(--bg);padding-bottom:8px;margin:0 -4px;padding-left:4px;padding-right:4px}
+#charStats{margin-top:12px}
+.char-nav{margin:10px 0 0;background:#120d09;border:1px solid #5c4720;border-radius:6px;padding:4px;gap:2px}
+.char-nav button{border-radius:4px!important;border:0!important;background:transparent!important;color:#cbb892!important}
+.char-nav button[aria-selected="true"]{background:#2a1c12!important;color:#ffd100!important}
+.char-nav button:hover{color:#f6e7c8!important}
+.char-compact{display:none;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;margin-top:8px;background:#140e0a;border:1px solid #5c4720;border-radius:6px;color:#f6e7c8}
+body[data-view="char"][data-pivot]:not([data-pivot="sheet"]) .char-compact{display:flex}
+.char-compact b{font-family:var(--display);font-weight:500;color:#f3d48a}
+.char-compact span{color:#cbb892;font-size:13px}
 .glist,.rlist{list-style:none;margin:0;padding:0 0 8px}
 .glist li{display:grid;grid-template-columns:92px 1fr;gap:2px 12px;padding:7px 14px;border-top:1px solid var(--line);align-items:baseline}
 .glist li span{color:var(--muted);font-size:13px}
@@ -482,11 +509,11 @@ footer a:hover,footer a:focus-visible{text-decoration:underline}
 }
 @media (max-width:480px){.tier{grid-template-columns:1fr}.tier>span{padding-top:0}h2{font-size:23px}.mast-tools{width:100%;justify-content:space-between}}
 [data-char]{display:none}
-#charShell{display:none}
+.char-stage{display:none}
 body[data-view="char"] [data-home]{display:none}
 body[data-view="char"] [data-char]{display:none}
 body[data-view="char"] [data-char].show{display:block}
-body[data-view="char"] #charShell{display:block}
+body[data-view="char"] .char-stage{display:block}
 body[data-view="char"] #qTabs,body[data-view="char"] #gTabs,body[data-view="char"] #rTabs,body[data-view="char"] #plTabs,body[data-view="char"] #mats .flow{display:none}
 body[data-view="char"] #mats .card,body[data-view="char"] #skGrid .sk{display:none}
 body[data-view="char"] #mats .card.match,body[data-view="char"] #skGrid .sk.match{display:block}
@@ -606,7 +633,7 @@ body[data-view="char"] #mats .card.match,body[data-view="char"] #skGrid .sk.matc
     <div class="mast-copy">
       <span class="eyebrow">Alliance · WoW: Forever</span>
       <h1>Main Roster &amp; Professions</h1>
-      <p>Pick a character like the select screen. Journeys, flight paths, and next steps sit beside the roster — gold and bags fold under Ledger.</p>
+      <p>Character select works like the login screen. Enter World, then cycle the Character tabs. Account totals sit under the roster.</p>
       <p class="fresh" id="fresh"></p>
       <p class="fresh" id="playedTotal"></p>
     </div>
@@ -634,48 +661,17 @@ body[data-view="char"] #mats .card.match,body[data-view="char"] #skGrid .sk.matc
 <main class="gut">
 <div class="inner">
 
+  <div class="char-stage">
   <div id="charShell">
     <div class="char-top">
-      <button type="button" class="char-back" id="charBack">All characters</button>
+      <button type="button" class="char-back" id="charBack">Realm select</button>
       <div class="inv-tabs" role="tablist" id="charSwitch" aria-label="Characters"></div>
     </div>
-    <div id="charStats"></div>
     <div class="inv-tabs char-nav" role="tablist" id="charNav" aria-label="Character sections"></div>
+    <div class="char-compact" id="charCompact"></div>
   </div>
-
-  <section id="roster" data-home>
-    <div class="sh"><h2>Character select</h2><p>Tap a name for build, journey, and gear. Levels update from the addon scan.</p></div>
-    <div class="legend"><span class="tag g">Gathering</span><span class="tag c">Crafting</span><span><span class="rchip tank">2 Tanks</span> <span class="rchip heal">2 Healers</span> <span class="rchip dps">5 DPS</span></span></div>
-    <div class="stand" id="stand"></div>
-    <details class="roster-details">
-      <summary>Edit levels, skills, and notes</summary>
-      <div class="sheet roster">
-        <table>
-          <thead><tr><th>Character</th><th>Level</th><th>Role</th><th>Last seen</th><th>Gathering</th><th>Crafting</th><th>Notes</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-      <div class="scanbar"><span>Levels, zones and skills were last filled in from the addon scan on Nov 12. Anything you type here overrides them.</span><button type="button" id="useScan">Reset to scan values</button></div>
-      <p class="hint">The bar under each level fills toward 25, and under each crafting skill toward 150. Keg Kenobi can tank in a pinch, and Leif can go bear.</p>
-    </details>
-  </section>
-
-  <div class="board" data-home>
-    <section id="next" data-home>
-      <div class="sh"><h2>Journeys</h2><p>Closest to the 15-point goal first. Open a character for the full route.</p></div>
-      <div class="next" id="nextUp"></div>
-    </section>
-    <section id="flights" data-home>
-      <div class="sh"><h2>Flight paths</h2><p>Unlocked taxis from AllTheThings. Green means that character can fly there.</p></div>
-      <div class="fp-stats" id="fpStats"></div>
-      <div class="fp-wrap"><table class="fpt" id="fpTable"><thead></thead><tbody></tbody></table></div>
-      <p class="hint">Log into a character and talk to a flight master to teach the node. Keg Kenobi and Sneaky Gnomes show up after their first AllTheThings save.</p>
-    </section>
+  <div id="charStats" data-char></div>
   </div>
-
-  <details class="ledger" data-home id="ledger">
-    <summary>Ledger · gold, auction, bags, addons, Legacy</summary>
-    <div class="ledger-body">
 
   <section id="builds" data-char>
     <div class="sh"><h2>Talent build</h2><p>Points to spend while leveling. The links open the Warcraft Tavern guide for the full tree.</p></div>
@@ -819,6 +815,52 @@ body[data-view="char"] #mats .card.match,body[data-view="char"] #skGrid .sk.matc
     <div class="inv-tabs" role="tablist" id="rTabs"></div>
     <div id="rBody"></div>
   </section>
+
+
+  <section id="roster" data-home>
+    <div class="sh"><h2>Character select</h2><p>Pick a character, then Enter World. Inside, cycle the tabs like the in-game character screen.</p></div>
+    <div class="legend"><span class="tag g">Gathering</span><span class="tag c">Crafting</span><span><span class="rchip tank">2 Tanks</span> <span class="rchip heal">2 Healers</span> <span class="rchip dps">5 DPS</span></span></div>
+    <div class="login">
+      <div class="login-list" id="stand" role="listbox" aria-label="Characters"></div>
+      <div class="login-preview" id="loginPreview"></div>
+    </div>
+    <details class="roster-details">
+      <summary>Edit levels, skills, and notes</summary>
+      <div class="sheet roster">
+        <table>
+          <thead><tr><th>Character</th><th>Level</th><th>Role</th><th>Last seen</th><th>Gathering</th><th>Crafting</th><th>Notes</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="scanbar"><span>Levels, zones and skills were last filled in from the addon scan on Nov 12. Anything you type here overrides them.</span><button type="button" id="useScan">Reset to scan values</button></div>
+      <p class="hint">The bar under each level fills toward 25, and under each crafting skill toward 150. Keg Kenobi can tank in a pinch, and Leif can go bear.</p>
+    </details>
+  </section>
+
+  <section id="totals" data-home>
+    <div class="sh"><h2>Account totals</h2><p>Everything summed across the roster from the latest scan.</p></div>
+    <div class="totals">
+      <div class="totals-grid" id="totalsGrid"></div>
+      <p class="hint" id="totalsNote"></p>
+    </div>
+  </section>
+
+  <div class="board" data-home>
+    <section id="next" data-home>
+      <div class="sh"><h2>Journeys</h2><p>Closest to the 15-point goal first. Open a character for the full route.</p></div>
+      <div class="next" id="nextUp"></div>
+    </section>
+    <section id="flights" data-home>
+      <div class="sh"><h2>Flight paths</h2><p>Unlocked taxis from AllTheThings. Green means that character can fly there.</p></div>
+      <div class="fp-stats" id="fpStats"></div>
+      <div class="fp-wrap"><table class="fpt" id="fpTable"><thead></thead><tbody></tbody></table></div>
+      <p class="hint">Log into a character and talk to a flight master to teach the node. Keg Kenobi and Sneaky Gnomes show up after their first AllTheThings save.</p>
+    </section>
+  </div>
+
+  <details class="ledger" data-home id="ledger">
+    <summary>Ledger · gold, auction, bags, addons, Legacy</summary>
+    <div class="ledger-body">
 
   <section id="gold" data-home>
     <div class="sh"><h2>Gold &amp; mail</h2><p>House rules for making money while everyone is broke.</p></div>
@@ -10294,19 +10336,56 @@ function rRender(){
   const met=new Set(["Honored","Revered","Exalted","Paragon"]);
   body.innerHTML=`<div class="card"><h3>${esc(c.short)}${guild?` <small>${esc(guild)}</small>`:""}</h3><ul class="rlist">${factions.map(([name,standing,into,span])=>`<li class="${met.has(standing)?"met":""}"><span>${esc(name)}</span><em>${esc(standing)}</em><span class="mini"><i style="width:${Math.round(into/span*100)}%"></i></span><small>${into.toLocaleString()} / ${span.toLocaleString()}</small></li>`).join("")}</ul></div>`;
 }
+let loginId=store["login-id"]||chars[0]?.id||"";
 function standRender(){
   const host=document.getElementById("stand");
-  if(!host||!GENERATED.scan) return;
+  const preview=document.getElementById("loginPreview");
+  if(!host||!preview) return;
+  if(!chars.some(c=>c.id===loginId)) loginId=chars[0]?.id||"";
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
   const fps=GENERATED.flights?.chars||{};
   host.innerHTML=chars.map(c=>{
-    const s=GENERATED.scan[c.id], g=GENERATED.chars?.[c.id];
-    const xp=s?s[2]:0, max=s?s[3]:0;
+    const g=GENERATED.chars?.[c.id];
     const zone=g?(g.sub?`${g.zone} · ${g.sub}`:g.zone):(c.zone||"Not scanned");
-    const nFp=(fps[c.id]||[]).length;
-    const cls=esc(c.cls);
-    return `<article class="stand-card" style="--cc:var(--${c.k})"><button type="button" class="openchar" data-open="${c.id}" style="color:var(--${c.k})"><b>${esc(c.short)}</b></button><div class="stand-meta"><span>Lv ${lvlOf(c)} ${cls}</span><span class="stand-fps">${nFp?`${nFp} flights`:"No flights"}</span></div><span class="mini"><i style="width:${max?Math.round(xp/max*100):0}%"></i></span><span class="stand-zone" title="${esc(zone)}">${esc(zone)}</span><small>${g?fmt(g.gold):"—"} · ${playedShort(g?.played)}</small></article>`;
+    const selected=c.id===loginId;
+    return `<button type="button" class="login-row" role="option" aria-selected="${selected}" data-login="${c.id}" style="--cc:var(--${c.k})"><span class="login-face" aria-hidden="true">${lvlOf(c)}</span><span><b>${esc(c.name)}</b><span>Level ${lvlOf(c)} ${esc(c.cls)}</span><span>${esc(zone)}</span></span></button>`;
   }).join("");
+  const c=chars.find(x=>x.id===loginId)||chars[0];
+  if(!c){preview.innerHTML="";return}
+  const g=GENERATED.chars?.[c.id], s=GENERATED.scan?.[c.id];
+  const zone=g?(g.sub?`${g.zone} · ${g.sub}`:g.zone):(c.zone||"Not scanned");
+  const nFp=(fps[c.id]||[]).length;
+  preview.style.setProperty("--cc",`var(--${c.k})`);
+  preview.innerHTML=`<div class="face"><b>${lvlOf(c)}</b><span>${esc(c.cls)}</span></div><h3 class="${c.k}">${esc(c.name)}</h3><p>${esc(roleName[c.rl[0]])} · ${esc(c.rl[1])}<br>${esc(zone)}<br>${g?fmt(g.gold):"—"} · ${playedShort(g?.played)} played · ${nFp} flights</p><button type="button" class="enter" data-open="${c.id}">Enter World</button>`;
+}
+function totalsRender(){
+  const grid=document.getElementById("totalsGrid");
+  const note=document.getElementById("totalsNote");
+  if(!grid) return;
+  const sc=chars.filter(c=>GENERATED.chars?.[c.id]||GENERATED.scan?.[c.id]);
+  const gold=GOLD.reduce((a,g)=>a+g[1],0);
+  const played=accountPlayed();
+  const levels=sc.reduce((a,c)=>a+lvlOf(c),0);
+  const top=[...sc].sort((a,b)=>lvlOf(b)-lvlOf(a))[0];
+  const bagUsed=sc.reduce((a,c)=>a+(SCAN[c.id]?SCAN[c.id][0]:0),0);
+  const bagMax=sc.reduce((a,c)=>a+(SCAN[c.id]?SCAN[c.id][1]:0),0);
+  const flightIds=new Set();
+  for(const c of chars) for(const id of (GENERATED.flights?.chars?.[c.id]||[])) flightIds.add(id);
+  const crafts=crafters();
+  const craftDone=crafts.filter(c=>skillOf(c,craftIdx(c))>=150).length;
+  const hold=Object.values(GENERATED.inv||{}).reduce((a,rows)=>a+rows.reduce((n,r)=>n+(r[3]?r[3]*r[1]:0),0),0);
+  grid.innerHTML=`
+    <div class="stat"><b>${fmt(gold)}</b><span>Gold on hand</span></div>
+    <div class="stat"><b>${playedShort(played)}</b><span>Time played</span></div>
+    <div class="stat"><b>${sc.length}<small> / ${chars.length}</small></b><span>Characters scanned</span></div>
+    <div class="stat"><b>${levels}</b><span>Levels combined</span></div>
+    <div class="stat"><b>${top?lvlOf(top):"—"}</b><span>Highest (${top?top.short:"—"})</span></div>
+    <div class="stat"><b>${bagUsed}<small> / ${bagMax||"—"}</small></b><span>Bag slots used</span></div>
+    <div class="stat"><b>${flightIds.size}</b><span>Unique flight paths</span></div>
+    <div class="stat"><b>${craftDone}<small> / ${crafts.length}</small></b><span>Crafts at 150</span></div>
+    <div class="stat"><b>${legacyN()}</b><span>Legacy points</span></div>
+    <div class="stat"><b>${fmt(hold)}</b><span>Mats at AH prices</span></div>`;
+  if(note) note.textContent=GENERATED.missingNote||"Every roster character has been scanned.";
 }
 function flightsRender(){
   const table=document.getElementById("fpTable");
@@ -10430,7 +10509,7 @@ const legacyN=()=>all.filter(isOn).length;
 const crafters=()=>chars.filter(c=>craftIdx(c)>=0);
 const daysTo=d=>Math.max(0,Math.ceil((d-new Date())/864e5));
 const current=()=>scanned().sort((a,b)=>SCAN[b.id][7]-SCAN[a.id][7])[0];
-const SHORT={roster:"Select",next:"Journeys",flights:"Flights",gold:"Gold & mail",market:"Auction House",bags:"Bags",addons:"Addons",legacy:"Legacy"};
+const SHORT={roster:"Select",totals:"Totals",next:"Journeys",flights:"Flights",gold:"Gold & mail",market:"Auction House",bags:"Bags",addons:"Addons",legacy:"Legacy"};
 const sections=[...document.querySelectorAll("main section[data-home]")].map(s=>[s.id,s.querySelector("h2").textContent,SHORT[s.id]||s.querySelector("h2").textContent]);
 let secOn=sections[0][0];
 
@@ -10505,7 +10584,7 @@ const POP={
     document.querySelectorAll("main section[data-home]").forEach(s=>io.observe(s))}
   setInterval(tpClock,30000);
 })();
-const PIVOTS=[["build","Build","builds"],["perks","Perks","talents"],["mats","Mats","mats"],["route","Route","crafting"],["skills","Skills","skills"],["quests","Quests","quests"],["gear","Gear","gear"],["rep","Reputation","rep"]];
+const PIVOTS=[["sheet","Character","charStats"],["route","Journey","crafting"],["build","Build","builds"],["perks","Perks","talents"],["skills","Skills","skills"],["quests","Quests","quests"],["gear","Gear","gear"],["rep","Rep","rep"],["mats","Mats","mats"]];
 const BUILDS={
   leif:{now:"Feral",later:"Restoration",note:"Cat order through level 30. If you are tanking, take Feral Charge at 20 instead of Shifting Power.",order:[["Ferocity",5],["Feral Swiftness",2],["Feral Instinct",3],["Savage Fury",2],["Shredding Attacks",3],["Shifting Power",1],["Primal Bite",1],["Sharpened Claws",2],["Blood Frenzy",1],["Leader of the Pack",1]]},
   murus:{now:"Retribution",later:"Protection",note:"Protection is the dungeon plan. This is the faster leveling order. The published level 30 list spends 26 points by treating Talented as five extra points, so stop five short.",steps:["Benediction","Conviction","Seal of Command","Pursuit of Justice","Sanctified Judgement","Sacred Arbiter","Vengeance","Two-Handed Weapon Specialization"]},
@@ -10649,9 +10728,10 @@ function paintPlayed(){
   const foot=document.getElementById("footFresh");
   if(foot&&GENERATED.label) foot.textContent=`Last updated ${GENERATED.label} · ${playedLong(total)} played`;
 }
-let charId="", charPivot="build";
+let charId="", charPivot="sheet";
 function showHome(id){
   document.body.dataset.view="home";
+  document.body.removeAttribute("data-pivot");
   charId="";
   document.querySelectorAll("[data-char]").forEach(s=>s.classList.remove("show"));
   const ledgerIds=new Set(["gold","market","bags","addons","legacy"]);
@@ -10666,9 +10746,12 @@ function showChar(id,pivot){
   if(!c){showHome();return}
   const same=charId===id&&charPivot===pivot;
   charId=id;
-  charPivot=PIVOTS.some(p=>p[0]===pivot)?pivot:"build";
+  loginId=id;
+  store["login-id"]=id;
+  charPivot=PIVOTS.some(p=>p[0]===pivot)?pivot:"sheet";
   store["char-pivot"]=charPivot;
   document.body.dataset.view="char";
+  document.body.dataset.pivot=charPivot;
   document.querySelectorAll("[data-char]").forEach(s=>s.classList.remove("show"));
   document.getElementById(PIVOTS.find(p=>p[0]===charPivot)[2]).classList.add("show");
   const esc=s=>String(s).replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
@@ -10690,7 +10773,9 @@ function showChar(id,pivot){
   const restW=max?Math.min(100,Math.round(Math.min(max,xp+rest)/max*100)):0;
   const xpW=max?Math.round(xp/max*100):0;
   const points=talentPoints(c);
-  document.getElementById("charStats").innerHTML=`<div class="doll" style="--cc:var(--${c.k})"><div class="doll-top"><div><h2 class="${c.k}">${esc(c.name)}</h2><p>${esc(c.cls)} · ${esc(roleName[c.rl[0]])} · ${esc(zone)}</p></div><div class="lvl"><b>${lvlOf(c)}</b><span>Level</span></div></div><div class="doll-grid"><div class="doll-col">${DOLL_L.map(eq).join("")}</div><div class="doll-mid"><div class="portrait"><b>${lvlOf(c)}</b><span>${esc(c.cls)}</span></div><div class="xbar" title="Experience"><i class="rx" style="width:${restW}%"></i><i class="xp" style="width:${xpW}%"></i></div><small>${xp.toLocaleString()} / ${(max||0).toLocaleString()} xp${rest?` · ${rest.toLocaleString()} rested`:""}</small><dl class="sheet-stats"><div><dt>Item level</dt><dd>${ilvl||"—"}</dd></div><div><dt>Gold</dt><dd>${info?fmt(info.gold):"—"}</dd></div><div><dt>Bags</dt><dd>${bags}</dd></div><div><dt>Talent points</dt><dd>${points}</dd></div><div><dt>Time played</dt><dd>${playedLong(info?.played)}</dd></div><div><dt>This level</dt><dd>${info?playedLong(info.playedLevel):"—"}</dd></div></dl><p class="doll-note">${esc(c.rl[3])}</p><p class="doll-links"><a href="${T}${c.rl[4]}/" target="_blank" rel="noopener">${esc(c.rl[1])} guide ↗</a><a href="${T}${c.rl[5]}/" target="_blank" rel="noopener">Leveling guide ↗</a></p></div><div class="doll-col">${DOLL_R.map(eq).join("")}</div></div><div class="doll-weapons">${DOLL_B.map(eq).join("")}</div><p class="doll-account">Account played ${playedLong(accountPlayed())}</p></div>`;
+  const nFp=(GENERATED.flights?.chars?.[id]||[]).length;
+  document.getElementById("charCompact").innerHTML=`<b class="${c.k}">${esc(c.name)}</b><span>Lv ${lvlOf(c)} ${esc(c.cls)} · ${esc(zone)} · ${info?fmt(info.gold):"—"}</span>`;
+  document.getElementById("charStats").innerHTML=`<div class="doll" style="--cc:var(--${c.k})"><div class="doll-top"><div><h2 class="${c.k}">${esc(c.name)}</h2><p>${esc(c.cls)} · ${esc(roleName[c.rl[0]])} · ${esc(zone)}</p></div><div class="lvl"><b>${lvlOf(c)}</b><span>Level</span></div></div><div class="doll-grid"><div class="doll-col">${DOLL_L.map(eq).join("")}</div><div class="doll-mid"><div class="portrait"><b>${lvlOf(c)}</b><span>${esc(c.cls)}</span></div><div class="xbar" title="Experience"><i class="rx" style="width:${restW}%"></i><i class="xp" style="width:${xpW}%"></i></div><small>${xp.toLocaleString()} / ${(max||0).toLocaleString()} xp${rest?` · ${rest.toLocaleString()} rested`:""}</small><dl class="sheet-stats"><div><dt>Item level</dt><dd>${ilvl||"—"}</dd></div><div><dt>Gold</dt><dd>${info?fmt(info.gold):"—"}</dd></div><div><dt>Bags</dt><dd>${bags}</dd></div><div><dt>Quests</dt><dd>${done} done · ${logN} log</dd></div><div><dt>Flights</dt><dd>${nFp}</dd></div><div><dt>Talent points</dt><dd>${points}</dd></div><div><dt>Time played</dt><dd>${playedLong(info?.played)}</dd></div><div><dt>This level</dt><dd>${info?playedLong(info.playedLevel):"—"}</dd></div></dl><p class="doll-note">${esc(c.rl[3])}</p><p class="doll-links"><a href="${T}${c.rl[4]}/" target="_blank" rel="noopener">${esc(c.rl[1])} guide ↗</a><a href="${T}${c.rl[5]}/" target="_blank" rel="noopener">Leveling guide ↗</a></p></div><div class="doll-col">${DOLL_R.map(eq).join("")}</div></div><div class="doll-weapons">${DOLL_B.map(eq).join("")}</div></div>`;
   document.querySelectorAll("#mats .card").forEach(card=>card.classList.toggle("match",card.querySelector("[data-id]")?.dataset.id===id));
   document.querySelectorAll("#skGrid .sk").forEach(el=>el.classList.toggle("match",el.dataset.id===id));
   const mine=Object.entries(PL).find(([,d])=>d.who===id);
@@ -10703,16 +10788,24 @@ function showChar(id,pivot){
 }
 function route(){
   const m=location.hash.match(/^#c\/([a-z0-9]+)(?:\/([a-z]+))?$/);
-  if(m&&chars.some(c=>c.id===m[1])) showChar(m[1],m[2]||store["char-pivot"]||"build");
+  if(m&&chars.some(c=>c.id===m[1])) showChar(m[1],m[2]||store["char-pivot"]||"sheet");
   else showHome(location.hash.replace("#",""));
 }
 document.getElementById("charBack").onclick=()=>{location.hash="roster"};
-document.getElementById("rows").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/build`});
-document.getElementById("stand").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/build`});
+document.getElementById("rows").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/sheet`});
+document.getElementById("stand").addEventListener("click",e=>{
+  const enter=e.target.closest("[data-open]");
+  if(enter){location.hash=`c/${enter.dataset.open}/sheet`;return}
+  const row=e.target.closest("[data-login]");
+  if(!row) return;
+  loginId=row.dataset.login;store["login-id"]=loginId;save();standRender();
+});
+document.getElementById("loginPreview").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/sheet`});
+document.getElementById("stand").addEventListener("dblclick",e=>{const row=e.target.closest("[data-login]");if(row)location.hash=`c/${row.dataset.login}/sheet`});
 document.getElementById("nextUp").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/route`});
-document.getElementById("fpTable").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/build`});
+document.getElementById("fpTable").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/sheet`});
 addEventListener("hashchange",route);
-function refresh(){bars();nextUp();legacy();plRender();tpUpdate();standRender();flightsRender();paintPlayed();if(charId)showChar(charId,charPivot)}
+function refresh(){bars();nextUp();legacy();plRender();tpUpdate();standRender();flightsRender();totalsRender();paintPlayed();if(charId)showChar(charId,charPivot)}
 refresh();
 const savedPreset=presetOn();
 if(savedPreset){
