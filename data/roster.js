@@ -1,7 +1,7 @@
 /* Generated roster scan — do not edit. Run: python tools/import_roster.py */
 const GENERATED = {
-  "label": "Nov 30, 11:40 PM",
-  "latestLogout": 1796103609,
+  "label": "Dec 1, 12:02 AM",
+  "latestLogout": 1796104958,
   "scannedCount": 7,
   "missingNote": "Keg Kenobi and Sneaky Gnomes haven't been scanned yet.",
   "auction": {
@@ -234,9 +234,17 @@ const GENERATED = {
       74,
       335
     ],
+    "Dry Pork Ribs": [
+      24,
+      564
+    ],
     "Boiled Clams": [
       20,
       1779
+    ],
+    "Deeprun Rat Kabob": [
+      12,
+      555
     ],
     "Scroll of Stamina": [
       64,
@@ -273,14 +281,6 @@ const GENERATED = {
     "Chunk of Boar Meat": [
       35,
       8380
-    ],
-    "Deeprun Rat Kabob": [
-      12,
-      555
-    ],
-    "Dry Pork Ribs": [
-      24,
-      564
     ],
     "Mining Pick": [
       100,
@@ -501,6 +501,14 @@ const GENERATED = {
     "Bolt of Linen Cloth": [
       58,
       1036
+    ],
+    "Red Dye": [
+      51,
+      1242
+    ],
+    "Brown Linen Shirt": [
+      100,
+      68
     ],
     "Warrior's Pants": [
       159,
@@ -1869,6 +1877,12 @@ const GENERATED = {
             "10",
             "Buy a gryphon ride from the gryphon master Thor, then bring Lewis' Note to Osric Strang, in the shop Limited Immunity, in the Old Town of Stormwind.",
             1
+          ],
+          [
+            "Detonation at a Distance",
+            "16",
+            "Talk to someone in Stormwind Intelligence about acquiring a remote detonator.",
+            2
           ],
           [
             "Dungar Longdrink",
@@ -3367,6 +3381,41 @@ const GENERATED = {
         ]
       ],
       [
+        "Stormwind City",
+        [
+          [
+            "Elmore's Task",
+            "15",
+            "Speak with Grimand Elmore.",
+            1
+          ],
+          [
+            "Harlan Needs a Resupply",
+            "2",
+            "Go to the Canal Tailor Shop and bring Rema Schneider the Cloth Request from Harlan Bagley.",
+            1
+          ],
+          [
+            "Humble Beginnings",
+            "15",
+            "Go to Baros Alexston's house in Westfall and search for his compass, then return it to him in Cathedral Square of Stormwind.",
+            1
+          ],
+          [
+            "Package for Thurman",
+            "2",
+            "Go to the Larson Clothiers in the Stormwind Mage Quarter, and give Thurman Schneider his Sewing Kit.",
+            1
+          ],
+          [
+            "Wine Shop Advert",
+            "2",
+            "Go to the Gallina Winery, and bring Suzetta Gallina the Wine Ticket for a free bottle of wine.",
+            1
+          ]
+        ]
+      ],
+      [
         "Warlock",
         [
           [
@@ -3397,35 +3446,6 @@ const GENERATED = {
             "The Binding",
             "10",
             "Using the Bloodstone Choker, summon and subdue a voidwalker, then return the Bloodstone Choker to Gakin the Darkbinder in Stormwind.",
-            1
-          ]
-        ]
-      ],
-      [
-        "Stormwind City",
-        [
-          [
-            "Elmore's Task",
-            "15",
-            "Speak with Grimand Elmore.",
-            1
-          ],
-          [
-            "Harlan Needs a Resupply",
-            "2",
-            "Go to the Canal Tailor Shop and bring Rema Schneider the Cloth Request from Harlan Bagley.",
-            1
-          ],
-          [
-            "Package for Thurman",
-            "2",
-            "Go to the Larson Clothiers in the Stormwind Mage Quarter, and give Thurman Schneider his Sewing Kit.",
-            1
-          ],
-          [
-            "Wine Shop Advert",
-            "2",
-            "Go to the Gallina Winery, and bring Suzetta Gallina the Wine Ticket for a free bottle of wine.",
             1
           ]
         ]
@@ -4746,14 +4766,6 @@ const GENERATED = {
             0
           ],
           [
-            "Detonation at a Distance",
-            "16",
-            "Talk to someone in Stormwind Intelligence about acquiring a remote detonator.",
-            1,
-            "",
-            0
-          ],
-          [
             "The Defias Brotherhood",
             "18",
             "Take Wiley's Note to Gryan Stoutmantle in Westfall.",
@@ -4836,7 +4848,7 @@ const GENERATED = {
             "9",
             "Slay Frosthowl and collect the Sack of Fish for Gretta Ganter in Brewnall Village.",
             1,
-            "Frosthowl's Footwarmers",
+            "",
             0
           ],
           [
@@ -4844,7 +4856,7 @@ const GENERATED = {
             "9",
             "Explore Frostmane Hold, and kill 5 Frostmane Headhunters for Senir Whitebeard in Kharanos.",
             1,
-            "Warm Winter Robe, Stone Buckler",
+            "",
             0
           ],
           [
@@ -4852,7 +4864,7 @@ const GENERATED = {
             "9",
             "Bring 6 Shimmerweeds to Rejold Barleybrew in the Brewnall Village.",
             1,
-            "Goat Fur Cloak, Ivy-weave Bracers",
+            "",
             0
           ],
           [
@@ -4968,7 +4980,7 @@ const GENERATED = {
             "12",
             "Salma Saldean needs 8 Goretusk livers to make a Goretusk Liver Pie.",
             1,
-            "Goretusk Liver Pie ×3, Recipe: Goretusk Liver Pie",
+            "",
             0
           ],
           [
@@ -4992,7 +5004,7 @@ const GENERATED = {
             "12",
             "Farmer Furlbrow wants you to retrieve his pocket watch from the wardrobe in his farmhouse at the pumpkin farm to the West.",
             1,
-            "Freshly Baked Bread ×10, Ice Cold Milk ×10",
+            "Ice Cold Milk ×10",
             0
           ],
           [
@@ -5008,7 +5020,7 @@ const GENERATED = {
             "13",
             "Salma Saldean wants 3 Stringy Vulture Meat, 3 Goretusk Snouts, 3 Murloc Eyes, 3 Okra.",
             1,
-            "Westfall Stew ×3, Recipe: Westfall Stew, Salma's Oven Mitts, Sharp Kitchen Knife",
+            "Westfall Stew ×3",
             0
           ],
           [
@@ -5016,7 +5028,7 @@ const GENERATED = {
             "14",
             "Bring 8 Gnoll Paws to Captain Danuvin on Sentinel Hill.",
             1,
-            "Belt of the People's Militia, Bracers of the People's Militia",
+            "",
             0
           ],
           [
@@ -5024,7 +5036,7 @@ const GENERATED = {
             "14",
             "Verna Furlbrow in Westfall wants you to bring her 8 Handfuls of Oats.",
             1,
-            "Old Blanchy's Blanket, Old Blanchy's Feed Pouch",
+            "Old Blanchy's Feed Pouch",
             0
           ],
           [
@@ -5032,7 +5044,7 @@ const GENERATED = {
             "15",
             "Bring 15 Red Leather Bandanas to Scout Galiaan at Sentinel Hill.",
             1,
-            "Cloak of the People's Militia, Greaves of the People's Militia, Leggings of the People's Militia",
+            "",
             0
           ],
           [
@@ -5040,7 +5052,7 @@ const GENERATED = {
             "15",
             "Farmer Saldean wants you to kill 20 Harvest Watchers.",
             1,
-            "Harvester's Pants, Harvester's Robe, Harvester's Pestslayer",
+            "",
             0
           ],
           [
@@ -5098,14 +5110,6 @@ const GENERATED = {
         "Dun Morogh",
         [
           [
-            "Evershine",
-            "7",
-            "Get a cask of Evershine from Rejold Barleybrew in Brewnall Village.",
-            1,
-            "",
-            0
-          ],
-          [
             "Dawn in the Mountains",
             "8",
             "Bring the crate of candles to Father Gavin at Misty Pine Refuge.",
@@ -5124,29 +5128,8 @@ const GENERATED = {
         ]
       ],
       [
-        "Redridge Mountains",
-        [
-          [
-            "Shipping Label",
-            "60",
-            "Deliver the Shipping Label to someone at the Azeroth Commerce Authority trade hub in Redridge Mountains.",
-            1,
-            "",
-            0
-          ]
-        ]
-      ],
-      [
         "Stormwind City",
         [
-          [
-            "Humble Beginnings",
-            "15",
-            "Go to Baros Alexston's house in Westfall and search for his compass, then return it to him in Cathedral Square of Stormwind.",
-            1,
-            "7s",
-            0
-          ],
           [
             "Stormpike's Delivery",
             "15",
@@ -5217,19 +5200,6 @@ const GENERATED = {
             0
           ]
         ]
-      ],
-      [
-        "Camping",
-        [
-          [
-            "The Great Outdoors",
-            "6",
-            "Sit near Eric's Basic Campfire and wait until you receive the Boosted Rest buff.",
-            1,
-            "",
-            0
-          ]
-        ]
       ]
     ],
     "libertty": [
@@ -5276,11 +5246,67 @@ const GENERATED = {
         "Elwynn Forest",
         [
           [
+            "Collecting Kelp",
+            "7",
+            "Bring 4 Crystal Kelp Fronds to William Pestle in Goldshire.",
+            1,
+            "",
+            0
+          ],
+          [
+            "Gold Dust Exchange",
+            "7",
+            "Bring 10 Gold Dust to Remy \"Two Times\" in Goldshire. Gold Dust is gathered from Kobolds in Elwynn Forest.",
+            1,
+            "Bag of Marbles, 1s",
+            0
+          ],
+          [
+            "Good Steel",
+            "7",
+            "Collect 4 Mining Tools from Jasperlode Mine, then return to Hagar Lowe in Eastvale Logging Camp.",
+            1,
+            "",
+            0
+          ],
+          [
+            "Kobold Candles",
+            "7",
+            "Bring 8 Large Candles to William Pestle in Goldshire.",
+            1,
+            "Glowing Wax Stick ×5, 1s",
+            0
+          ],
+          [
+            "Rough Wolf Pelts",
+            "8",
+            "Skin wolves around Elwynn Forest to obtain 7 Rough Wolf Pelts, then deliver them to Helene Peltskinner near Goldshire.",
+            1,
+            "1s",
+            0
+          ],
+          [
             "Cloth and Leather Armor",
             "10",
             "Give Sara Timberlain the Stormwind Armor Marker.",
             1,
+            "Well-stitched Robe, Patched Pants",
+            0
+          ],
+          [
+            "Downstream",
+            "10",
+            "Collect the Waterlogged Axe, Waterlogged Saw, and Waterlogged Toolbox that have washed downstream from Eastvale Logging Camp, then return to Ormin Pelford.",
+            1,
             "",
+            0
+          ],
+          [
+            "Protect the Frontier",
+            "10",
+            "Kill 8 Prowlers and 5 Young Forest Bears, and then return to Guard Thomas at the east Elwynn bridge.",
+            1,
+            "Lesser Healing Potion ×2, 2s",
             0
           ],
           [
@@ -5290,6 +5316,22 @@ const GENERATED = {
             1,
             "2s",
             0
+          ],
+          [
+            "Stolen Enchanting Supplies",
+            "10",
+            "Collect 5 Stolen Enchanting Supplies from gnoll camps around Stone Cairn Lake, then return to Blixie Fitzwink near the Tower of Azora.",
+            1,
+            "0s",
+            0
+          ],
+          [
+            "The Jasperlode Mine",
+            "10",
+            "Explore the Jasperlode Mine, then report back to Marshal Dughan in Goldshire.",
+            1,
+            "3s",
+            0
           ]
         ]
       ],
@@ -5297,17 +5339,65 @@ const GENERATED = {
         "Loch Modan",
         [
           [
+            "Honor Students",
+            "10",
+            "Bring Brock's List to Thorgrum Borrelson in Thelsamar.",
+            1,
+            "",
+            0
+          ],
+          [
+            "Snowbound",
+            "10",
+            "Deliver a Jar of Snow to Norric Lochthane at his house on the northwest coast of the Loch.",
+            1,
+            "",
+            0
+          ],
+          [
+            "Rat Catching",
+            "11",
+            "Bring 12 Tunnel Rat Ears to Mountaineer Kadrell in Thelsamar.",
+            1,
+            "Burnt Hide Bracers, Cavalier's Boots, 4s",
+            0
+          ],
+          [
             "Thelsamar Blood Sausages",
             "11",
             "Bring 3 pieces of Bear Meat, 3 Boar Intestines, and 3 Spider Ichor to Vidra Hearthstove in Thelsamar.",
             1,
-            "4s",
+            "Blood Sausage ×5, Recipe: Blood Sausage, 4s",
             0
           ],
           [
             "Find Bingles",
             "15",
             "Find Bingles Blastenheimer in Loch Modan.",
+            1,
+            "",
+            0
+          ],
+          [
+            "In Defense of the King's Lands",
+            "15",
+            "Mountaineer Wallbang in the southern guard tower wants you to kill 10 Stonesplinter Shaman and 10 Stonesplinter Bonesnappers.",
+            1,
+            "Coarse Sharpening Stone ×3, 7s",
+            0
+          ],
+          [
+            "Mountaineer Stormpike's Task",
+            "15",
+            "Speak with Mountaineer Stormpike.",
+            1,
+            "",
+            0
+          ],
+          [
+            "Ironband's Excavation",
+            "18",
+            "Speak with Explorer Fellhew.",
             1,
             "",
             0
@@ -5323,6 +5413,19 @@ const GENERATED = {
             "Speak with Grimand Elmore.",
             1,
             "",
+            0
+          ]
+        ]
+      ],
+      [
+        "The Hall of Thanes",
+        [
+          [
+            "Old Ironforge Incursion",
+            "16",
+            "Enter the Hall of Thanes beneath Old Ironforge and claim the Head of Durgen Dirgehammer.",
+            1,
+            "Calibrated Blunderbuss, Ironforge Greathammer, Deepblaze, 8s",
             0
           ]
         ]
@@ -5654,9 +5757,9 @@ const GENERATED = {
       [
         [
           "Shirt",
-          "Brown Linen Shirt",
+          "White Linen Shirt",
           1,
-          4344
+          2576
         ],
         [
           "Chest",
@@ -5793,7 +5896,7 @@ const GENERATED = {
         [
           "Stormwind",
           "Honored",
-          1275,
+          1295,
           12000
         ],
         [
@@ -5893,31 +5996,31 @@ const GENERATED = {
         [
           "Alliance",
           "Friendly",
-          475,
+          525,
           6000
         ],
         [
           "Stormwind",
           "Friendly",
-          3672,
+          3872,
           6000
         ],
         [
           "Ironforge",
           "Friendly",
-          2366,
+          2391,
           6000
         ],
         [
           "Darnassus",
           "Friendly",
-          275,
+          325,
           6000
         ],
         [
           "Gnomeregan",
           "Friendly",
-          3391,
+          3441,
           6000
         ],
         [
@@ -6246,31 +6349,23 @@ const GENERATED = {
     "murus": {
       "lvl": 18,
       "zone": "Stormwind City",
-      "sub": "Dwarven District",
-      "xp": 11879,
+      "sub": "Trade District",
+      "xp": 12119,
       "maxXP": 19400,
-      "rest": 138,
-      "logout": 1795624859,
+      "rest": 16274,
+      "logout": 1796104041,
       "gold": 7840,
-      "played": 62008,
-      "playedLevel": 4436,
+      "played": 62878,
+      "playedLevel": 5306,
       "sk": [
         94,
-        75
+        null
       ],
       "repl": {
-        "Mining": "",
-        "Blacksmithing": ""
+        "Mining": ""
       },
       "flag": "",
       "profs": [
-        [
-          "Blacksmithing",
-          75,
-          150,
-          "",
-          "c"
-        ],
         [
           "Mining",
           94,
@@ -6307,20 +6402,28 @@ const GENERATED = {
       "sub": "Sentinel Hill",
       "xp": 4434,
       "maxXP": 12900,
-      "rest": 884,
-      "logout": 1796071969,
+      "rest": 1604,
+      "logout": 1796104129,
       "gold": 313,
-      "played": 26016,
-      "playedLevel": 2,
+      "played": 28004,
+      "playedLevel": 1990,
       "sk": [
         81,
-        null
+        75
       ],
       "repl": {
-        "Herbalism": ""
+        "Herbalism": "",
+        "Alchemy": ""
       },
       "flag": "",
       "profs": [
+        [
+          "Alchemy",
+          75,
+          150,
+          "",
+          "c"
+        ],
         [
           "Herbalism",
           81,
@@ -6348,13 +6451,13 @@ const GENERATED = {
       "lvl": 15,
       "zone": "Stormwind City",
       "sub": "Trade District",
-      "xp": 115,
+      "xp": 1165,
       "maxXP": 14400,
-      "rest": 0,
-      "logout": 1795542724,
-      "gold": 5803,
-      "played": 28175,
-      "playedLevel": 2,
+      "rest": 14042,
+      "logout": 1796104348,
+      "gold": 6503,
+      "played": 28745,
+      "playedLevel": 572,
       "sk": [
         106,
         52
@@ -6378,6 +6481,13 @@ const GENERATED = {
           150,
           "",
           "g"
+        ],
+        [
+          "Cooking",
+          40,
+          75,
+          "",
+          "s"
         ],
         [
           "Fishing",
@@ -6437,28 +6547,20 @@ const GENERATED = {
       "sub": "Stoutlager Inn",
       "xp": 7266,
       "maxXP": 12900,
-      "rest": 14452,
-      "logout": 1796103609,
-      "gold": 4961,
-      "played": 36704,
-      "playedLevel": 2329,
+      "rest": 14472,
+      "logout": 1796104958,
+      "gold": 4061,
+      "played": 36912,
+      "playedLevel": 2537,
       "sk": [
         null,
-        75
+        null
       ],
       "repl": {
-        "Tailoring": "",
         "Mining": "Has Skinning 97 instead"
       },
-      "flag": "Tailoring is 75. Skinning is 97 and still in the Mining slot, so drop Skinning for Mining when you can.",
+      "flag": "",
       "profs": [
-        [
-          "Tailoring",
-          75,
-          75,
-          "",
-          "c"
-        ],
         [
           "Skinning",
           97,
@@ -6514,34 +6616,34 @@ const GENERATED = {
       1795444532
     ],
     "murus": [
-      34,
+      33,
       52,
-      11879,
+      12119,
       19400,
-      138,
+      16274,
       "Stormwind City",
-      "Dwarven District",
-      1795624859
+      "Trade District",
+      1796104041
     ],
     "rum": [
       23,
       50,
       4434,
       12900,
-      884,
+      1604,
       "Westfall",
       "Sentinel Hill",
-      1796071969
+      1796104129
     ],
     "fatal": [
-      21,
+      20,
       52,
-      115,
+      1165,
       14400,
-      0,
+      14042,
       "Stormwind City",
       "Trade District",
-      1795542724
+      1796104348
     ],
     "libertty": [
       10,
@@ -6554,14 +6656,14 @@ const GENERATED = {
       1795444883
     ],
     "corwyn": [
-      24,
+      27,
       52,
       7266,
       12900,
-      14452,
+      14472,
       "Loch Modan",
       "Stoutlager Inn",
-      1796103609
+      1796104958
     ],
     "redstone": [
       2,
@@ -6585,11 +6687,11 @@ const GENERATED = {
     ],
     [
       "fatal",
-      5803
+      6503
     ],
     [
       "corwyn",
-      4961
+      4061
     ],
     [
       "libertty",
@@ -6999,7 +7101,7 @@ const GENERATED = {
       [
         "Copper Ore",
         10,
-        "bank",
+        "bags",
         96,
         10800
       ],
@@ -8037,13 +8139,6 @@ const GENERATED = {
         0
       ],
       [
-        "A Simple Compass",
-        1,
-        "bags",
-        null,
-        0
-      ],
-      [
         "Crate of Candles",
         1,
         "bags",
@@ -8203,7 +8298,7 @@ const GENERATED = {
     "corwyn": [
       [
         "Bolt of Linen Cloth",
-        22,
+        26,
         "bags",
         58,
         1036
@@ -8246,13 +8341,6 @@ const GENERATED = {
       [
         "Linen Cloth",
         20,
-        "bags",
-        21,
-        17716
-      ],
-      [
-        "Linen Cloth",
-        20,
         "bank",
         21,
         17716
@@ -8272,6 +8360,13 @@ const GENERATED = {
         24235
       ],
       [
+        "Fine Thread",
+        3,
+        "bags",
+        105,
+        1861
+      ],
+      [
         "Copper Ore",
         3,
         "bank",
@@ -8284,13 +8379,6 @@ const GENERATED = {
         "bank",
         249,
         142
-      ],
-      [
-        "Scroll: CWAL",
-        2,
-        "bags",
-        100,
-        1219
       ],
       [
         "Ice Cold Milk",
@@ -8314,6 +8402,13 @@ const GENERATED = {
         34
       ],
       [
+        "Red Dye",
+        3,
+        "bags",
+        51,
+        1242
+      ],
+      [
         "Boar Intestines",
         8,
         "bank",
@@ -8335,11 +8430,11 @@ const GENERATED = {
         1693
       ],
       [
-        "Fine Thread",
+        "Brown Linen Shirt",
         1,
         "bags",
-        105,
-        1861
+        100,
+        68
       ],
       [
         "Fishing Pole",
@@ -8372,6 +8467,13 @@ const GENERATED = {
       [
         "Scroll: CWAL",
         1,
+        "bags",
+        100,
+        1219
+      ],
+      [
+        "Scroll: CWAL",
+        1,
         "bank",
         100,
         1219
@@ -8389,6 +8491,13 @@ const GENERATED = {
         "bags",
         25,
         2226
+      ],
+      [
+        "Coarse Thread",
+        5,
+        "bags",
+        13,
+        768
       ],
       [
         "Beer Basted Boar Ribs",

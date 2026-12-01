@@ -587,14 +587,14 @@ a.eq{cursor:pointer}
 .doll-weapons .eq.empty .eq-name{color:#6e624f;font-style:italic;font-weight:500}
 .doll .iq0{--iq:#9d9d9d;color:#9d9d9d}.doll .iq1{--iq:#fff;color:#fff}.doll .iq2{--iq:#1eff00;color:#1eff00}.doll .iq3{--iq:#4d9bff;color:#4d9bff}.doll .iq4{--iq:#c47bff;color:#c47bff}
 .doll-weapons{grid-template-columns:repeat(3,minmax(0,1fr))}
-.item-tip{position:fixed;z-index:40;width:min(280px,calc(100vw - 16px));pointer-events:none;background:#0b0b1a;border:1px solid #7f8aa6;box-shadow:0 0 0 1px #000,0 10px 28px rgba(0,0,0,.5);border-radius:4px;color:#fff;padding:10px 12px;font-size:13px;line-height:1.35;font-family:var(--body)}
+.item-tip{position:fixed;z-index:40;width:min(280px,calc(100vw - 16px));pointer-events:auto;background:#0b0b1a;border:1px solid #7f8aa6;box-shadow:0 0 0 1px #000,0 10px 28px rgba(0,0,0,.5);border-radius:4px;color:#fff;padding:10px 12px;font-size:13px;line-height:1.35;font-family:var(--body)}
 .item-tip[hidden]{display:none!important}
 .item-tip .it-slot{margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9d9d9d}
 .item-tip .it-name{margin:0;font-weight:700;font-size:15px}
 .item-tip .it-q{margin:4px 0 0;color:#9d9d9d;font-size:12px}
 .item-tip .it-empty{margin:0;color:#9d9d9d;font-style:italic}
-.item-tip .it-link{display:inline-block;margin-top:8px;color:#ffd100;font-weight:700;font-size:12px;pointer-events:auto;text-decoration:none}
-.item-tip .it-link:hover{text-decoration:underline}
+.item-tip .it-link{display:inline-block;margin-top:8px;color:#ffd100;font-weight:700;font-size:12px;text-decoration:none}
+.item-tip .it-link:hover,.item-tip .it-link:focus-visible{text-decoration:underline}
 .item-tip .iq0{color:#9d9d9d}.item-tip .iq1{color:#fff}.item-tip .iq2{color:#1eff00}.item-tip .iq3{color:#0070dd}.item-tip .iq4{color:#a335ee}
 @media (max-width:860px){.doll{padding:16px 14px}.doll-grid{grid-template-columns:1fr 1fr}.doll-mid{grid-column:1/-1;order:-1}.doll-weapons{grid-template-columns:1fr}}
 @media (max-width:640px){
@@ -893,11 +893,11 @@ a.eq{cursor:pointer}
     <div class="sh"><h2>Auction House</h2><p>Auctionator full scan on Nov 17 at 5:31 PM. Prices are the lowest buyout for each item.</p></div>
     <div class="stats">
       <div class="stat"><b>1</b><span>Items priced</span></div>
-      <div class="stat"><b>9g 51s</b><span>Everything you hold, at AH prices</span></div>
-      <div class="stat"><b>3g 24s</b><span>Gold on hand</span></div>
+      <div class="stat"><b>9g 54s</b><span>Everything you hold, at AH prices</span></div>
+      <div class="stat"><b>3g 22s</b><span>Gold on hand</span></div>
       <div class="stat"><b id="mkScanned">7<small> / 9</small></b><span>Characters scanned</span></div>
     </div>
-    <div class="callout"><p><b>Sell the scarce stacks, and buy the common mats.</b> Linen is 21c with 17,716 listed, Light Leather 26c, Copper Bar 1s.</p><p>What you hold prices to 9g 51s, against 3g 24s on hand. Those mats still get the crafts to 150, and buying them costs less than the riding fund.</p></div>
+    <div class="callout"><p><b>Sell the scarce stacks, and buy the common mats.</b> Linen is 21c with 17,716 listed, Light Leather 26c, Copper Bar 1s.</p><p>What you hold prices to 9g 54s, against 3g 22s on hand. Those mats still get the crafts to 150, and buying them costs less than the riding fund.</p></div>
     <div class="rules">
       <div class="card"><h3>Worth listing</h3><ul class="sell" id="mkSell"></ul></div>
       <div class="card"><h3>Keep for crafting</h3><ul class="sell" id="mkKeep"></ul></div>
@@ -1519,7 +1519,7 @@ const SELL=[
 const KEEP=[
  ["Copper Bar",173,"murus",100,"Blacksmithing skill-ups. 173 bars are worth about 1g 73s on the AH."],
  ["Light Leather",173,"leif",26,"Leatherworking. 66 on Leif, 61 on Corwyn, 27 on Fatal, 15 on Rum, 4 on Murus."],
- ["Linen Cloth",142,"rum",21,"Tailoring and First Aid. 64 on Rum, 40 on Corwyn, 20 on Fatal, 13 on Libertty, 5 on Murus."],
+ ["Linen Cloth",122,"rum",21,"Tailoring and First Aid. 64 on Rum, 20 on Fatal, 20 on Corwyn, 13 on Libertty, 5 on Murus."],
  ["Peacebloom & Silverleaf",82,"rum",null,"For alchemy once Rum trains Journeyman. 72 on Rum, 9 on Redstone, 1 on Corwyn."]];
 const SKIP=[
  ["Pyrite",12,"murus",129,"1s 29c each, 3,491 listed."],
@@ -1710,19 +1710,27 @@ const DOLL_R=["Hands","Waist","Legs","Feet","Ring","Ring","Trinket","Trinket"];
 const DOLL_B=["Main hand","Off hand","Ranged"];
 const DOLL_GLYPH={Head:"H",Neck:"N",Shoulder:"S",Back:"B",Chest:"C",Shirt:"Sh",Tabard:"T",Wrist:"W",Hands:"Ha",Waist:"Wa",Legs:"L",Feet:"F",Ring:"R",Trinket:"Tr","Main hand":"MH","Off hand":"OH",Ranged:"Ra"};
 const QUALITY_NAME=["Poor","Common","Uncommon","Rare","Epic","Legendary"];
-function itemTipHide(){const tip=document.getElementById("itemTip");if(tip)tip.hidden=true}
+let itemTipTimer=0, itemTipAnchor=null;
+function itemTipCancelHide(){if(itemTipTimer){clearTimeout(itemTipTimer);itemTipTimer=0}}
+function itemTipHide(now){
+  itemTipCancelHide();
+  const run=()=>{const tip=document.getElementById("itemTip");if(tip)tip.hidden=true;itemTipAnchor=null};
+  if(now) run(); else itemTipTimer=setTimeout(run,180);
+}
 function itemTipShow(el){
   const tip=document.getElementById("itemTip");
   if(!tip||!el) return;
+  itemTipCancelHide();
+  itemTipAnchor=el;
   const slot=el.dataset.slot||"Slot", name=el.dataset.item||"", q=Number(el.dataset.q||0), id=el.dataset.id||"";
   const esc=s=>String(s).replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
   if(!name){
     tip.innerHTML=`<p class="it-slot">${esc(slot)}</p><p class="it-empty">Nothing equipped</p>`;
   }else{
-    tip.innerHTML=`<p class="it-slot">${esc(slot)}</p><p class="it-name iq${q}">${esc(name)}</p><p class="it-q">${QUALITY_NAME[q]||"Unknown"}</p>${id?`<a class="it-link" href="https://www.wowhead.com/forever/item=${encodeURIComponent(id)}" target="_blank" rel="noopener">Wowhead ↗</a>`:""}`;
+    tip.innerHTML=`<p class="it-slot">${esc(slot)}</p><p class="it-name iq${q}">${esc(name)}</p><p class="it-q">${QUALITY_NAME[q]||"Unknown"}</p>${id?`<a class="it-link" href="https://www.wowhead.com/forever/item=${encodeURIComponent(id)}" target="_blank" rel="noopener">Open on Wowhead ↗</a>`:""}`;
   }
   tip.hidden=false;
-  const r=el.getBoundingClientRect(), pad=8, tw=tip.offsetWidth, th=tip.offsetHeight;
+  const r=el.getBoundingClientRect(), pad=6, tw=tip.offsetWidth, th=tip.offsetHeight;
   let left=r.right+pad, top=r.top;
   if(left+tw>innerWidth-8) left=Math.max(8,r.left-tw-pad);
   if(top+th>innerHeight-8) top=Math.max(8,innerHeight-th-8);
@@ -1731,14 +1739,31 @@ function itemTipShow(el){
 function bindItemTips(root){
   if(!root||root.dataset.tipsBound) return;
   root.dataset.tipsBound="1";
-  // Filled slots with an item id use Wowhead's tooltip. Empty / unknown keep our tip.
-  const ours=el=>el&&!el.dataset.id;
-  root.addEventListener("pointerover",e=>{const el=e.target.closest(".eq");if(el&&root.contains(el)&&ours(el))itemTipShow(el); else if(el?.dataset.id)itemTipHide()});
-  root.addEventListener("pointerout",e=>{const el=e.target.closest(".eq");if(!el||!ours(el))return;const to=e.relatedTarget;if(to&&(el.contains(to)||to.closest?.("#itemTip")))return;itemTipHide()});
-  root.addEventListener("focusin",e=>{const el=e.target.closest(".eq");if(ours(el))itemTipShow(el)});
-  root.addEventListener("focusout",e=>{if(!e.relatedTarget||!root.contains(e.relatedTarget))itemTipHide()});
-  addEventListener("scroll",itemTipHide,{passive:true});
-  if(window.$WowheadPower?.refreshLinks) try{window.$WowheadPower.refreshLinks()}catch(err){}
+  const tip=document.getElementById("itemTip");
+  root.addEventListener("pointerover",e=>{const el=e.target.closest(".eq");if(el&&root.contains(el))itemTipShow(el)});
+  root.addEventListener("pointerout",e=>{
+    const el=e.target.closest(".eq");
+    if(!el||el!==itemTipAnchor) return;
+    const to=e.relatedTarget;
+    if(to&&(el.contains(to)||tip?.contains(to))) return;
+    itemTipHide();
+  });
+  root.addEventListener("focusin",e=>{const el=e.target.closest(".eq");if(el)itemTipShow(el)});
+  root.addEventListener("focusout",e=>{
+    const to=e.relatedTarget;
+    if(to&&(root.contains(to)||tip?.contains(to))) return;
+    itemTipHide();
+  });
+  if(tip&&!tip.dataset.tipBound){
+    tip.dataset.tipBound="1";
+    tip.addEventListener("pointerenter",itemTipCancelHide);
+    tip.addEventListener("pointerleave",e=>{
+      const to=e.relatedTarget;
+      if(to&&(itemTipAnchor?.contains(to)||tip.contains(to))) return;
+      itemTipHide();
+    });
+  }
+  addEventListener("scroll",()=>itemTipHide(true),{passive:true});
 }
 function playedParts(sec){
   sec=Math.max(0,Math.floor(Number(sec)||0));
@@ -1818,7 +1843,7 @@ function showChar(id,pivot){
     const filled=!!item;
     const tag=filled&&itemId?"a":"div";
     const href=filled&&itemId?` href="https://www.wowhead.com/forever/item=${encodeURIComponent(itemId)}" target="_blank" rel="noopener"`:"";
-    return `<${tag} class="eq${filled?"":" empty"}" tabindex="0"${href} data-slot="${esc(name)}" data-item="${esc(item)}" data-q="${filled?q:0}" data-id="${itemId||""}" aria-label="${esc(name)}${filled?`: ${esc(item)}`:" unequipped"}"><span class="eq-icon${filled?` iq${q}`:""}" aria-hidden="true">${glyph}</span><span class="eq-meta"><small>${esc(name)}</small><b class="eq-name${filled?` iq${q}`:""}">${filled?esc(item):"Unequipped"}</b></span></${tag}>`;
+    return `<${tag} class="eq${filled?"":" empty"}" tabindex="0"${href}${filled&&itemId?` data-wowhead="false"`:""} data-slot="${esc(name)}" data-item="${esc(item)}" data-q="${filled?q:0}" data-id="${itemId||""}" aria-label="${esc(name)}${filled?`: ${esc(item)}`:" unequipped"}"><span class="eq-icon${filled?` iq${q}`:""}" aria-hidden="true">${glyph}</span><span class="eq-meta"><small>${esc(name)}</small><b class="eq-name${filled?` iq${q}`:""}">${filled?esc(item):"Unequipped"}</b></span></${tag}>`;
   };
   const restW=max?Math.min(100,Math.round(Math.min(max,xp+rest)/max*100)):0;
   const xpW=max?Math.round(xp/max*100):0;

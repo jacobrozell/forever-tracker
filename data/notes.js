@@ -224,7 +224,7 @@ const NOTES = {
     "murus": [
       [
         "Stormwind stop",
-        "You're 18 in the Dwarven District. Finish city turn-ins, then head back out."
+        "You're 18 in the Trade District. Finish city turn-ins, then head back out."
       ],
       [
         "Craft quests",
@@ -250,7 +250,7 @@ const NOTES = {
       ],
       [
         "Herbs",
-        "Herbalism is 81. Alchemy isn't on him in this scan — train it when you're ready to craft."
+        "Herbalism is 81 and Alchemy is 75. Keep picking on the Westfall circuit for the brew to 150."
       ],
       [
         "Class",
