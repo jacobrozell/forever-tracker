@@ -1,4 +1,5 @@
-// Reads WoW: Forever SavedVariables and rewrites the scan block in index.html.
+// Reads WoW: Forever SavedVariables and writes data/roster.json (+ roster.js).
+// Also refreshes market prose in index.html. Prefer: python tools/import_roster.py
 // Log out of the game (or /reload) first so the save files are current.
 import fs from "fs";
 import path from "path";
@@ -6,6 +7,9 @@ import { fileURLToPath } from "url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pagePath = path.join(root, "index.html");
+const dataDir = path.join(root, "data");
+const rosterJsonPath = path.join(dataDir, "roster.json");
+const rosterJsPath = path.join(dataDir, "roster.js");
 const dry = process.argv.includes("--dry");
 const ahOnly = process.argv.includes("--ah");
 
@@ -1184,13 +1188,32 @@ function js(value) {
   return JSON.stringify(value, null, 2).replace(/</g, "\\u003c");
 }
 
-function patch(html, generated) {
-  const block = `/* BEGIN GENERATED SCAN */\nconst GENERATED = ${js(generated)};\n/* END GENERATED SCAN */`;
-  if (html.includes("/* BEGIN GENERATED SCAN */")) {
-    html = html.replace(/\/\* BEGIN GENERATED SCAN \*\/[\s\S]*?\/\* END GENERATED SCAN \*\//, block);
-  } else {
-    html = html.replace("<script>\n", `<script>\n${block}\n`);
+function writeRoster(generated) {
+  fs.mkdirSync(dataDir, { recursive: true });
+  const body = js(generated);
+  fs.writeFileSync(rosterJsonPath, body + "\n");
+  fs.writeFileSync(
+    rosterJsPath,
+    `/* Generated roster scan — do not edit. Run: python tools/import_roster.py */\nconst GENERATED = ${body};\n`
+  );
+}
+
+function detachGenerated(html) {
+  html = html.replace(/\r?\n?\/\* BEGIN GENERATED SCAN \*\/[\s\S]*?\/\* END GENERATED SCAN \*\/\r?\n?/, "\n");
+  if (!/src=["']data\/roster\.js["']/.test(html)) {
+    // Load scan data before the main app script (the last <script> without src).
+    const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>/gi)];
+    const last = scripts.filter(m => !/\ssrc\s*=/i.test(m[0])).at(-1);
+    if (last) {
+      html = html.slice(0, last.index) + `<script src="data/roster.js"></script>\n` + html.slice(last.index);
+    }
   }
+  return html;
+}
+
+function patch(html, generated) {
+  writeRoster(generated);
+  html = detachGenerated(html);
   if (!html.includes("function applyRoster(")) {
     html = html.replace("const roleName={tank:\"Tank\",heal:\"Healer\",dps:\"DPS\"};",
       `const roleName={tank:"Tank",heal:"Healer",dps:"DPS"};
@@ -1247,7 +1270,11 @@ const recWord=`);
   );
   html = html.replace(
     "Log out or /reload in game to refresh the save files, then ask Claude to rescan.",
-    "Log out or /reload in game, run tools/refresh.bat, then click Reset to scan values."
+    "Log out or /reload in game, run python tools/import_roster.py, then click Reset to scan values."
+  );
+  html = html.replace(
+    "Log out or /reload in game, run tools/refresh.bat, then click Reset to scan values.",
+    "Log out or /reload in game, run python tools/import_roster.py, then click Reset to scan values."
   );
   html = html.replace(
     '<div class="stat"><b>7<small> / 9</small></b><span>Characters scanned</span></div>',
@@ -1301,8 +1328,11 @@ function applyMarket(html, generated) {
 }
 
 function readGenerated(html) {
-  const m = html.match(/const GENERATED = (\{[\s\S]*?\});\r?\n\/\* END GENERATED SCAN \*\//);
-  if (!m) throw new Error("No generated scan on the page. Run a full refresh first.");
+  if (fs.existsSync(rosterJsonPath)) {
+    return JSON.parse(fs.readFileSync(rosterJsonPath, "utf8"));
+  }
+  const m = html && html.match(/const GENERATED = (\{[\s\S]*?\});\r?\n\/\* END GENERATED SCAN \*\//);
+  if (!m) throw new Error("No roster scan yet. Run python tools/import_roster.py first.");
   return JSON.parse(m[1]);
 }
 
@@ -1325,8 +1355,8 @@ function applyAuctionOnly(html, dir) {
       row[4] = quote.listed;
     }
   }
-  const block = `/* BEGIN GENERATED SCAN */\nconst GENERATED = ${js(generated)};\n/* END GENERATED SCAN */`;
-  html = html.replace(/\/\* BEGIN GENERATED SCAN \*\/[\s\S]*?\/\* END GENERATED SCAN \*\//, block);
+  writeRoster(generated);
+  html = detachGenerated(html);
   return { html: applyMarket(html, generated), auction };
 }
 
@@ -1388,4 +1418,5 @@ if (dry) {
 if (!html) throw new Error("index.html is missing");
 fs.writeFileSync(pagePath, patch(html, generated));
 console.log(`Updated ${pagePath}`);
+console.log(`Wrote ${path.relative(root, rosterJsonPath)} and ${path.relative(root, rosterJsPath)}`);
 console.log(`${generated.scannedCount} characters, scan ${generated.label}. ${generated.missingNote}`);

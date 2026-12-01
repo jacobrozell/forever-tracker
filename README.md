@@ -1,10 +1,10 @@
 # Forever Tracker
 
-A single-page roster for an Alliance account on WoW: Forever. Open `index.html` in a browser, or use the live copy at [jacobrozell.github.io/forever-tracker](https://jacobrozell.github.io/forever-tracker/).
+A Forever **Armory** for an Alliance account: character select, paper doll, journeys, flights, and account totals. Open `index.html` in a browser, or use the live copy at [jacobrozell.github.io/forever-tracker](https://jacobrozell.github.io/forever-tracker/).
 
-Levels, zones, gold, experience, professions, bags, bag contents, the quest log, equipped gear, and reputation come from the game's addon save files. Completed quests come from Questie. Talent plans, crafting routes, gold rules, and the addon list stay in the page and are not overwritten.
+Scan data lives in `data/roster.json` (canonical) and `data/roster.js` (what the page loads). Levels, zones, gold, experience, professions, bags, quest log, gear, reputation, and flights come from addon saves. Hand-written notes — talent plans, crafting routes, gold rules, journeys — stay in `index.html` and are not overwritten.
 
-You need [Node.js](https://nodejs.org/) (the refresh script) and, if you publish, [Git](https://git-scm.com/).
+You need [Python 3](https://www.python.org/) (the import front door), [Node.js](https://nodejs.org/) (the scanner underneath), and [Git](https://git-scm.com/) if you publish.
 
 ## Addons to install
 
@@ -63,24 +63,34 @@ Do not install these. They have no working Forever version, and the Classic or r
 
 If the game misbehaves after an install, log in with addons off from character select, turn them back on, and type `/reload`.
 
-## Refresh after you play
+## Import after you play
 
-WoW writes addon data when you log out or run `/reload`. A refresh while you are still in the game reads the previous logout.
+WoW writes addon data when you log out or run `/reload`. An import while you are still in the game reads the previous logout.
 
 1. Log out, or type `/reload`, on each character you want included.
-2. Double-click `refresh.bat`.
-   Or, from this folder in a terminal: `node tools/refresh.mjs`
+2. From this folder:
+
+   ```bat
+   python tools/import_roster.py
+   ```
+
+   Or double-click `refresh.bat` (calls the same Python import; falls back to Node if Python is missing).
+
 3. Open `index.html`. If a level or skill still shows an old number you typed in, click **Reset to scan values**. Notes you typed are kept.
 
-Check the result without changing the page:
+Dry run (print only):
 
 ```bat
-node tools/refresh.mjs --dry
+python tools/import_roster.py --dry
 ```
 
-That prints each character's level, zone, gold, bag slots, professions, quests in the log, item level, and the first two reputations.
+Auction prices only:
 
-The header should then say **Scanned** followed by the newest logout time. Keg Kenobi and Sneaky Gnomes stay blank until you log into each of them once with Altoholic, Bagnon, and Questie enabled.
+```bat
+python tools/import_roster.py --ah
+```
+
+That writes `data/roster.json` and `data/roster.js`. The header should then say **Scanned** followed by the newest logout time. Keg Kenobi and Sneaky Gnomes stay blank until you log into each of them once with Altoholic, Bagnon, and Questie enabled.
 
 ## Where the numbers come from
 
@@ -94,11 +104,10 @@ C:\Program Files\World of Warcraft\_forever_\WTF\Account\<account>\SavedVariable
 If the game is installed somewhere else, point the script at that `SavedVariables` folder for one run:
 
 ```bat
-set WOW_SAVED=D:\WoW\_forever_\WTF\Account\YOURACCOUNT\SavedVariables
-node tools\refresh.mjs
+python tools/import_roster.py --saved D:\WoW\_forever_\WTF\Account\YOURACCOUNT\SavedVariables
 ```
 
-In PowerShell, use `$env:WOW_SAVED = "D:\WoW\..."` instead of `set`.
+Or set `WOW_SAVED` and run the import with no `--saved` flag. In PowerShell: `$env:WOW_SAVED = "D:\WoW\..."`.
 
 These addons have to be enabled, or the matching file stays empty:
 
