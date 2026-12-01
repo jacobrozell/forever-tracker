@@ -1,7 +1,7 @@
 /* Generated roster scan — do not edit. Run: python tools/import_roster.py */
 const GENERATED = {
-  "label": "Nov 30, 2:52 PM",
-  "latestLogout": 1796071969,
+  "label": "Nov 30, 11:40 PM",
+  "latestLogout": 1796103609,
   "scannedCount": 7,
   "missingNote": "Keg Kenobi and Sneaky Gnomes haven't been scanned yet.",
   "auction": {
@@ -5276,67 +5276,11 @@ const GENERATED = {
         "Elwynn Forest",
         [
           [
-            "Collecting Kelp",
-            "7",
-            "Bring 4 Crystal Kelp Fronds to William Pestle in Goldshire.",
-            1,
-            "",
-            0
-          ],
-          [
-            "Gold Dust Exchange",
-            "7",
-            "Bring 10 Gold Dust to Remy \"Two Times\" in Goldshire. Gold Dust is gathered from Kobolds in Elwynn Forest.",
-            1,
-            "Bag of Marbles, 1s",
-            0
-          ],
-          [
-            "Good Steel",
-            "7",
-            "Collect 4 Mining Tools from Jasperlode Mine, then return to Hagar Lowe in Eastvale Logging Camp.",
-            1,
-            "",
-            0
-          ],
-          [
-            "Kobold Candles",
-            "7",
-            "Bring 8 Large Candles to William Pestle in Goldshire.",
-            1,
-            "Glowing Wax Stick ×5, 1s",
-            0
-          ],
-          [
-            "Rough Wolf Pelts",
-            "8",
-            "Skin wolves around Elwynn Forest to obtain 7 Rough Wolf Pelts, then deliver them to Helene Peltskinner near Goldshire.",
-            1,
-            "1s",
-            0
-          ],
-          [
             "Cloth and Leather Armor",
             "10",
             "Give Sara Timberlain the Stormwind Armor Marker.",
             1,
-            "Well-stitched Robe, Patched Pants",
-            0
-          ],
-          [
-            "Downstream",
-            "10",
-            "Collect the Waterlogged Axe, Waterlogged Saw, and Waterlogged Toolbox that have washed downstream from Eastvale Logging Camp, then return to Ormin Pelford.",
-            1,
             "",
-            0
-          ],
-          [
-            "Protect the Frontier",
-            "10",
-            "Kill 8 Prowlers and 5 Young Forest Bears, and then return to Guard Thomas at the east Elwynn bridge.",
-            1,
-            "Lesser Healing Potion ×2, 2s",
             0
           ],
           [
@@ -5346,22 +5290,6 @@ const GENERATED = {
             1,
             "2s",
             0
-          ],
-          [
-            "Stolen Enchanting Supplies",
-            "10",
-            "Collect 5 Stolen Enchanting Supplies from gnoll camps around Stone Cairn Lake, then return to Blixie Fitzwink near the Tower of Azora.",
-            1,
-            "0s",
-            0
-          ],
-          [
-            "The Jasperlode Mine",
-            "10",
-            "Explore the Jasperlode Mine, then report back to Marshal Dughan in Goldshire.",
-            1,
-            "3s",
-            0
           ]
         ]
       ],
@@ -5369,65 +5297,17 @@ const GENERATED = {
         "Loch Modan",
         [
           [
-            "Honor Students",
-            "10",
-            "Bring Brock's List to Thorgrum Borrelson in Thelsamar.",
-            1,
-            "",
-            0
-          ],
-          [
-            "Snowbound",
-            "10",
-            "Deliver a Jar of Snow to Norric Lochthane at his house on the northwest coast of the Loch.",
-            1,
-            "",
-            0
-          ],
-          [
-            "Rat Catching",
-            "11",
-            "Bring 12 Tunnel Rat Ears to Mountaineer Kadrell in Thelsamar.",
-            1,
-            "Burnt Hide Bracers, Cavalier's Boots, 4s",
-            0
-          ],
-          [
             "Thelsamar Blood Sausages",
             "11",
             "Bring 3 pieces of Bear Meat, 3 Boar Intestines, and 3 Spider Ichor to Vidra Hearthstove in Thelsamar.",
             1,
-            "Blood Sausage ×5, Recipe: Blood Sausage, 4s",
+            "4s",
             0
           ],
           [
             "Find Bingles",
             "15",
             "Find Bingles Blastenheimer in Loch Modan.",
-            1,
-            "",
-            0
-          ],
-          [
-            "In Defense of the King's Lands",
-            "15",
-            "Mountaineer Wallbang in the southern guard tower wants you to kill 10 Stonesplinter Shaman and 10 Stonesplinter Bonesnappers.",
-            1,
-            "Coarse Sharpening Stone ×3, 7s",
-            0
-          ],
-          [
-            "Mountaineer Stormpike's Task",
-            "15",
-            "Speak with Mountaineer Stormpike.",
-            1,
-            "",
-            0
-          ],
-          [
-            "Ironband's Excavation",
-            "18",
-            "Speak with Explorer Fellhew.",
             1,
             "",
             0
@@ -5443,19 +5323,6 @@ const GENERATED = {
             "Speak with Grimand Elmore.",
             1,
             "",
-            0
-          ]
-        ]
-      ],
-      [
-        "The Hall of Thanes",
-        [
-          [
-            "Old Ironforge Incursion",
-            "16",
-            "Enter the Hall of Thanes beneath Old Ironforge and claim the Head of Durgen Dirgehammer.",
-            1,
-            "Calibrated Blunderbuss, Ironforge Greathammer, Deepblaze, 8s",
             0
           ]
         ]
@@ -6570,11 +6437,11 @@ const GENERATED = {
       "sub": "Stoutlager Inn",
       "xp": 7266,
       "maxXP": 12900,
-      "rest": 1826,
-      "logout": 1795540002,
+      "rest": 14452,
+      "logout": 1796103609,
       "gold": 4961,
-      "played": 36511,
-      "playedLevel": 2136,
+      "played": 36704,
+      "playedLevel": 2329,
       "sk": [
         null,
         75
@@ -6691,10 +6558,10 @@ const GENERATED = {
       52,
       7266,
       12900,
-      1826,
+      14452,
       "Loch Modan",
       "Stoutlager Inn",
-      1795540002
+      1796103609
     ],
     "redstone": [
       2,

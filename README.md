@@ -2,9 +2,15 @@
 
 A Forever **Armory** for an Alliance account: character select, paper doll, journeys, flights, and account totals. Open `index.html` in a browser, or use the live copy at [jacobrozell.github.io/forever-tracker](https://jacobrozell.github.io/forever-tracker/).
 
-Scan data lives in `data/roster.json` (canonical) and `data/roster.js` (what the page loads). Levels, zones, gold, experience, professions, bags, quest log, gear, reputation, and flights come from addon saves.
+## Data layout
 
-Hand notes live in `data/notes.json` / `data/notes.js` (journeys and talent builds). Import never overwrites those. Crafting routes, gold rules, and the addon list still sit in `index.html` for now.
+| Path | Who writes it | What it is |
+| --- | --- | --- |
+| `data/roster.json` / `data/roster.js` | `python tools/import_roster.py` | Scan from addon saves (levels, gear, quests, flights, prices, …) |
+| `data/notes.json` / `data/notes.js` | You (then `python tools/build_notes.py`) | Journeys, talent builds, craft-to-150 routes, gold rules |
+| `index.html` | Hand + light import prose | Armory UI, Legacy talents, mats copy, addon checklist |
+
+Import never overwrites notes. Edit `data/notes.json`, run `python tools/build_notes.py`, reload the page.
 
 You need [Python 3](https://www.python.org/) (the import front door), [Node.js](https://nodejs.org/) (the scanner underneath), and [Git](https://git-scm.com/) if you publish.
 
