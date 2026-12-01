@@ -882,7 +882,8 @@ function buildGear(dir) {
       const label = linkName(link);
       if (!label) return null;
       const quality = Number((link.match(/IQ(\d)/) || [])[1] || 1);
-      return [GEAR_SLOTS[i] || "Slot", label, quality];
+      const itemId = Number((link.match(/Hitem:(\d+)/) || [])[1] || 0) || null;
+      return [GEAR_SLOTS[i] || "Slot", label, quality, itemId];
     }).filter(Boolean);
     if (!worn.length && !row.averageItemLvl) continue;
     byChar[id] = [row.averageItemLvl ? Math.round(row.averageItemLvl * 10) / 10 : 0, worn];

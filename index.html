@@ -568,13 +568,25 @@ body[data-view="char"] #mats .card.match,body[data-view="char"] #skGrid .sk.matc
 .route-top a:hover,.route-top a:focus-visible{text-decoration:underline}
 .route li{align-items:start;padding:16px 18px}
 .route .src{display:block;margin-top:4px;color:var(--muted);font-size:14px;line-height:1.45}
-.eq{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;min-height:48px;padding:6px 8px;background:#0e0a08;border:1px solid #5c4720;border-radius:4px}
-.eq i{width:36px;height:36px;border-radius:3px;border:2px solid var(--iq,#6b6258);background:#1c140e;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.eq{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center;min-height:44px;padding:4px 6px;border-radius:4px;cursor:default;border:1px solid transparent}
+.eq:hover,.eq:focus-visible{background:#1c140e;border-color:#5c4720;outline:none}
+.eq-icon{width:36px;height:36px;border-radius:3px;display:grid;place-items:center;font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:.04em;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.55)}
+.eq:not(.empty) .eq-icon{border:2px solid var(--iq,#fff);background:linear-gradient(160deg,#2a2118,#120d09);color:var(--iq,#fff);text-shadow:0 1px 0 #000}
+.eq.empty .eq-icon{border:1px solid #3a2a16;background:#0a0705;color:#5c5346;box-shadow:inset 0 0 10px rgba(0,0,0,.65)}
+.eq.empty .eq-name{color:#6e624f;font-weight:500;font-style:italic}
 .eq small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#a8977f}
-.eq b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:500;line-height:1.25}
-.eq.empty b{color:#6e624f;font-weight:500}
+.eq .eq-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:500;line-height:1.25}
 .doll .iq0{--iq:#9d9d9d;color:#9d9d9d}.doll .iq1{--iq:#fff;color:#fff}.doll .iq2{--iq:#1eff00;color:#1eff00}.doll .iq3{--iq:#4d9bff;color:#4d9bff}.doll .iq4{--iq:#c47bff;color:#c47bff}
 .doll-weapons{grid-template-columns:repeat(3,minmax(0,1fr))}
+.item-tip{position:fixed;z-index:40;width:min(280px,calc(100vw - 16px));pointer-events:none;background:#0b0b1a;border:1px solid #7f8aa6;box-shadow:0 0 0 1px #000,0 10px 28px rgba(0,0,0,.5);border-radius:4px;color:#fff;padding:10px 12px;font-size:13px;line-height:1.35;font-family:var(--body)}
+.item-tip[hidden]{display:none!important}
+.item-tip .it-slot{margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9d9d9d}
+.item-tip .it-name{margin:0;font-weight:700;font-size:15px}
+.item-tip .it-q{margin:4px 0 0;color:#9d9d9d;font-size:12px}
+.item-tip .it-empty{margin:0;color:#9d9d9d;font-style:italic}
+.item-tip .it-link{display:inline-block;margin-top:8px;color:#ffd100;font-weight:700;font-size:12px;pointer-events:auto;text-decoration:none}
+.item-tip .it-link:hover{text-decoration:underline}
+.item-tip .iq0{color:#9d9d9d}.item-tip .iq1{color:#fff}.item-tip .iq2{color:#1eff00}.item-tip .iq3{color:#0070dd}.item-tip .iq4{color:#a335ee}
 @media (max-width:860px){.doll{padding:16px 14px}.doll-grid{grid-template-columns:1fr 1fr}.doll-mid{grid-column:1/-1;order:-1}.doll-weapons{grid-template-columns:1fr}}
 @media (max-width:640px){
   .tp-row{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
@@ -657,6 +669,7 @@ body[data-view="char"] #mats .card.match,body[data-view="char"] #skGrid .sk.matc
   </nav>
 </header>
 <div class="tp-pop" id="tpPop" role="dialog" aria-label="Details" hidden></div>
+<div class="item-tip" id="itemTip" role="tooltip" hidden></div>
 
 <main class="gut">
 <div class="inner">
@@ -6458,52 +6471,62 @@ const GENERATED = {
         [
           "Shirt",
           "Airy Windseeker's Shirt",
-          1
+          1,
+          273815
         ],
         [
           "Chest",
           "Skywatcher's Vestments",
-          2
+          2,
+          257344
         ],
         [
           "Waist",
           "Fine Leather Belt",
-          2
+          2,
+          4246
         ],
         [
           "Legs",
           "Tracker's Pants",
-          2
+          2,
+          263330
         ],
         [
           "Feet",
           "Empyrean Treads",
-          2
+          2,
+          273875
         ],
         [
           "Wrist",
           "Defender's Bracers",
-          2
+          2,
+          263338
         ],
         [
           "Hands",
           "Nightclaw Gloves",
-          2
+          2,
+          263306
         ],
         [
           "Ring",
           "Ancient Heirloom",
-          1
+          1,
+          264908
         ],
         [
           "Back",
           "Forest Oracle's Cloak",
-          2
+          2,
+          281250
         ],
         [
           "Main hand",
           "Balanced Quarterstaff",
-          2
+          2,
+          257343
         ]
       ]
     ],
@@ -6513,52 +6536,62 @@ const GENERATED = {
         [
           "Shirt",
           "Red Linen Shirt",
-          1
+          1,
+          2575
         ],
         [
           "Chest",
           "Rough Copper Vest",
-          2
+          2,
+          10421
         ],
         [
           "Waist",
           "Copper Chain Belt",
-          2
+          2,
+          2851
         ],
         [
           "Legs",
           "Copper Chain Pants",
-          2
+          2,
+          2852
         ],
         [
           "Feet",
           "Soldier's Boots of the Whale",
-          2
+          2,
+          6551
         ],
         [
           "Wrist",
           "Infantry Bracers",
-          1
+          1,
+          6507
         ],
         [
           "Hands",
           "Runed Copper Gauntlets",
-          2
+          2,
+          3472
         ],
         [
           "Back",
           "Catacomb Cloak",
-          2
+          2,
+          279899
         ],
         [
           "Main hand",
           "Wicked Blackjack",
-          2
+          2,
+          827
         ],
         [
           "Off hand",
           "Buckler of the Seas",
-          2
+          2,
+          1557
         ]
       ]
     ],
@@ -6568,47 +6601,56 @@ const GENERATED = {
         [
           "Shirt",
           "Red Linen Shirt",
-          1
+          1,
+          2575
         ],
         [
           "Chest",
           "Hunting Tunic",
-          2
+          2,
+          2973
         ],
         [
           "Waist",
           "Cloudy Windraveled Strap",
-          2
+          2,
+          277007
         ],
         [
           "Legs",
           "Handstitched Leather Pants",
-          2
+          2,
+          2303
         ],
         [
           "Feet",
           "Pioneer Boots",
-          1
+          1,
+          6518
         ],
         [
           "Wrist",
           "Cloudy Windraveled Armguards",
-          2
+          2,
+          277005
         ],
         [
           "Hands",
           "Driving Gloves",
-          1
+          1,
+          3152
         ],
         [
           "Back",
           "Cadet Cloak",
-          1
+          1,
+          9761
         ],
         [
           "Main hand",
           "Balanced Fighting Stick",
-          2
+          2,
+          6215
         ]
       ]
     ],
@@ -6618,57 +6660,68 @@ const GENERATED = {
         [
           "Shirt",
           "Acolyte's Shirt",
-          1
+          1,
+          6097
         ],
         [
           "Chest",
           "Apprentice Wizard's Gown",
-          2
+          2,
+          270000
         ],
         [
           "Waist",
           "Aboriginal Sash of Arcane Protection",
-          2
+          2,
+          14113
         ],
         [
           "Legs",
           "Urchin's Pants",
-          1
+          1,
+          2238
         ],
         [
           "Feet",
           "Farmer's Boots",
-          1
+          1,
+          11191
         ],
         [
           "Wrist",
           "Green Linen Bracers",
-          2
+          2,
+          4308
         ],
         [
           "Hands",
           "Heavy Linen Gloves",
-          2
+          2,
+          4307
         ],
         [
           "Back",
           "Calico Cloak",
-          0
+          0,
+          1497
         ],
         [
           "Main hand",
           "Small Hand Blade",
-          2
+          2,
+          816
         ],
         [
           "Off hand",
           "Disciple's Stein of Intellect",
-          2
+          2,
+          15932
         ],
         [
           "Ranged",
           "Lesser Magic Wand",
-          2
+          2,
+          11287
         ]
       ]
     ],
@@ -6678,47 +6731,56 @@ const GENERATED = {
         [
           "Shirt",
           "Rugged Trapper's Shirt",
-          1
+          1,
+          148
         ],
         [
           "Chest",
           "Handstitched Leather Vest",
-          2
+          2,
+          5957
         ],
         [
           "Waist",
           "Handstitched Leather Belt",
-          2
+          2,
+          4237
         ],
         [
           "Legs",
           "Handstitched Leather Pants",
-          2
+          2,
+          2303
         ],
         [
           "Feet",
           "Handstitched Leather Boots",
-          1
+          1,
+          2302
         ],
         [
           "Wrist",
           "Handstitched Leather Bracers",
-          1
+          1,
+          7277
         ],
         [
           "Back",
           "Handstitched Leather Cloak",
-          1
+          1,
+          7276
         ],
         [
           "Main hand",
           "Militia Dagger",
-          1
+          1,
+          2224
         ],
         [
           "Ranged",
           "Worn Shortbow",
-          1
+          1,
+          2504
         ]
       ]
     ],
@@ -6728,57 +6790,68 @@ const GENERATED = {
         [
           "Shirt",
           "Brown Linen Shirt",
-          1
+          1,
+          4344
         ],
         [
           "Chest",
           "Friar's Robes of the Light",
-          2
+          2,
+          16605
         ],
         [
           "Waist",
           "Simple Cord",
-          1
+          1,
+          9742
         ],
         [
           "Legs",
           "Rancher's Trousers",
-          2
+          2,
+          10549
         ],
         [
           "Feet",
           "Farmer's Boots",
-          1
+          1,
+          11191
         ],
         [
           "Wrist",
           "Ivy-weave Bracers",
-          1
+          1,
+          2326
         ],
         [
           "Hands",
           "Heavy Linen Gloves",
-          2
+          2,
+          4307
         ],
         [
           "Ring",
           "Avala's Binding",
-          1
+          1,
+          286737
         ],
         [
           "Back",
           "Oil-stained Cloak",
-          1
+          1,
+          3153
         ],
         [
           "Main hand",
           "Compact Hammer",
-          2
+          2,
+          1009
         ],
         [
           "Ranged",
           "Shadow Wand",
-          2
+          2,
+          5071
         ]
       ]
     ]
@@ -10696,6 +10769,35 @@ function renderBuild(c){
 const DOLL_L=["Head","Neck","Shoulder","Back","Chest","Shirt","Tabard","Wrist"];
 const DOLL_R=["Hands","Waist","Legs","Feet","Ring","Ring","Trinket","Trinket"];
 const DOLL_B=["Main hand","Off hand","Ranged"];
+const DOLL_GLYPH={Head:"H",Neck:"N",Shoulder:"S",Back:"B",Chest:"C",Shirt:"Sh",Tabard:"T",Wrist:"W",Hands:"Ha",Waist:"Wa",Legs:"L",Feet:"F",Ring:"R",Trinket:"Tr","Main hand":"MH","Off hand":"OH",Ranged:"Ra"};
+const QUALITY_NAME=["Poor","Common","Uncommon","Rare","Epic","Legendary"];
+function itemTipHide(){const tip=document.getElementById("itemTip");if(tip)tip.hidden=true}
+function itemTipShow(el){
+  const tip=document.getElementById("itemTip");
+  if(!tip||!el) return;
+  const slot=el.dataset.slot||"Slot", name=el.dataset.item||"", q=Number(el.dataset.q||0), id=el.dataset.id||"";
+  const esc=s=>String(s).replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
+  if(!name){
+    tip.innerHTML=`<p class="it-slot">${esc(slot)}</p><p class="it-empty">Nothing equipped</p>`;
+  }else{
+    tip.innerHTML=`<p class="it-slot">${esc(slot)}</p><p class="it-name iq${q}">${esc(name)}</p><p class="it-q">${QUALITY_NAME[q]||"Unknown"}</p>${id?`<a class="it-link" href="https://www.wowhead.com/forever/item=${encodeURIComponent(id)}" target="_blank" rel="noopener">Wowhead ↗</a>`:""}`;
+  }
+  tip.hidden=false;
+  const r=el.getBoundingClientRect(), pad=8, tw=tip.offsetWidth, th=tip.offsetHeight;
+  let left=r.right+pad, top=r.top;
+  if(left+tw>innerWidth-8) left=Math.max(8,r.left-tw-pad);
+  if(top+th>innerHeight-8) top=Math.max(8,innerHeight-th-8);
+  tip.style.left=left+"px"; tip.style.top=top+"px";
+}
+function bindItemTips(root){
+  if(!root||root.dataset.tipsBound) return;
+  root.dataset.tipsBound="1";
+  root.addEventListener("pointerover",e=>{const el=e.target.closest(".eq");if(el&&root.contains(el))itemTipShow(el)});
+  root.addEventListener("pointerout",e=>{const el=e.target.closest(".eq");if(!el)return;const to=e.relatedTarget;if(to&&(el.contains(to)||to.closest?.("#itemTip")))return;itemTipHide()});
+  root.addEventListener("focusin",e=>{const el=e.target.closest(".eq");if(el)itemTipShow(el)});
+  root.addEventListener("focusout",e=>{if(!e.relatedTarget||!root.contains(e.relatedTarget))itemTipHide()});
+  addEventListener("scroll",itemTipHide,{passive:true});
+}
 function playedParts(sec){
   sec=Math.max(0,Math.floor(Number(sec)||0));
   return [Math.floor(sec/86400),Math.floor(sec%86400/3600),Math.floor(sec%3600/60)];
@@ -10768,14 +10870,19 @@ function showChar(id,pivot){
   const zone=[info?.zone||c.zone,info?.sub].filter(Boolean).join(" · ")||"—";
   const pool=(GENERATED.gear?.[id]?.[1]||[]).map(s=>s.slice());
   const take=name=>{const i=pool.findIndex(s=>s[0]===name);return i<0?null:pool.splice(i,1)[0]};
-  const eq=name=>{const row=take(name), item=row?row[1]:"", q=row?row[2]:0;
-    return `<div class="eq${item?"":" empty"}"><i class="iq${item?q:0}"></i><span><small>${esc(name)}</small><b class="${item?`iq${q}`:""}">${item?esc(item):"Empty"}</b></span></div>`};
+  const eq=name=>{
+    const row=take(name), item=row?row[1]:"", q=row?row[2]:0, itemId=row&&row[3]?row[3]:"";
+    const glyph=DOLL_GLYPH[name]||name.slice(0,1);
+    const filled=!!item;
+    return `<div class="eq${filled?"":" empty"}" tabindex="0" data-slot="${esc(name)}" data-item="${esc(item)}" data-q="${filled?q:0}" data-id="${itemId||""}"><span class="eq-icon${filled?` iq${q}`:""}" aria-hidden="true">${glyph}</span><span><small>${esc(name)}</small><b class="eq-name${filled?` iq${q}`:""}">${filled?esc(item):"Unequipped"}</b></span></div>`;
+  };
   const restW=max?Math.min(100,Math.round(Math.min(max,xp+rest)/max*100)):0;
   const xpW=max?Math.round(xp/max*100):0;
   const points=talentPoints(c);
   const nFp=(GENERATED.flights?.chars?.[id]||[]).length;
   document.getElementById("charCompact").innerHTML=`<b class="${c.k}">${esc(c.name)}</b><span>Lv ${lvlOf(c)} ${esc(c.cls)} · ${esc(zone)} · ${info?fmt(info.gold):"—"}</span>`;
   document.getElementById("charStats").innerHTML=`<div class="doll" style="--cc:var(--${c.k})"><div class="doll-top"><div><h2 class="${c.k}">${esc(c.name)}</h2><p>${esc(c.cls)} · ${esc(roleName[c.rl[0]])} · ${esc(zone)}</p></div><div class="lvl"><b>${lvlOf(c)}</b><span>Level</span></div></div><div class="doll-grid"><div class="doll-col">${DOLL_L.map(eq).join("")}</div><div class="doll-mid"><div class="portrait"><b>${lvlOf(c)}</b><span>${esc(c.cls)}</span></div><div class="xbar" title="Experience"><i class="rx" style="width:${restW}%"></i><i class="xp" style="width:${xpW}%"></i></div><small>${xp.toLocaleString()} / ${(max||0).toLocaleString()} xp${rest?` · ${rest.toLocaleString()} rested`:""}</small><dl class="sheet-stats"><div><dt>Item level</dt><dd>${ilvl||"—"}</dd></div><div><dt>Gold</dt><dd>${info?fmt(info.gold):"—"}</dd></div><div><dt>Bags</dt><dd>${bags}</dd></div><div><dt>Quests</dt><dd>${done} done · ${logN} log</dd></div><div><dt>Flights</dt><dd>${nFp}</dd></div><div><dt>Talent points</dt><dd>${points}</dd></div><div><dt>Time played</dt><dd>${playedLong(info?.played)}</dd></div><div><dt>This level</dt><dd>${info?playedLong(info.playedLevel):"—"}</dd></div></dl><p class="doll-note">${esc(c.rl[3])}</p><p class="doll-links"><a href="${T}${c.rl[4]}/" target="_blank" rel="noopener">${esc(c.rl[1])} guide ↗</a><a href="${T}${c.rl[5]}/" target="_blank" rel="noopener">Leveling guide ↗</a></p></div><div class="doll-col">${DOLL_R.map(eq).join("")}</div></div><div class="doll-weapons">${DOLL_B.map(eq).join("")}</div></div>`;
+  bindItemTips(document.getElementById("charStats"));
   document.querySelectorAll("#mats .card").forEach(card=>card.classList.toggle("match",card.querySelector("[data-id]")?.dataset.id===id));
   document.querySelectorAll("#skGrid .sk").forEach(el=>el.classList.toggle("match",el.dataset.id===id));
   const mine=Object.entries(PL).find(([,d])=>d.who===id);
