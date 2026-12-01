@@ -1,9 +1,15 @@
 @echo off
 cd /d "%~dp0"
-node tools\refresh.mjs
+where python >nul 2>&1
+if %errorlevel%==0 (
+  python tools\import_roster.py %*
+) else (
+  echo Python not found on PATH. Falling back to Node.
+  node tools\refresh.mjs %*
+)
 if errorlevel 1 (
   echo.
-  echo Refresh failed. Log out of WoW first so the save files are written, then try again.
+  echo Import failed. Log out of WoW first so the save files are written, then try again.
   pause
   exit /b 1
 )
