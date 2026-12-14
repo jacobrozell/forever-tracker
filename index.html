@@ -178,6 +178,7 @@ td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
 .nx ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .nx li{font-size:13px;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
 .nx li .row{display:contents}
+.nx li .row span:first-child{min-width:0}
 .nx li .row span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .nx li.done{color:var(--good)}
 .nx .train{font-size:12px;color:var(--gold)}
@@ -200,6 +201,32 @@ td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
 .fpt td.fp-no{color:var(--muted);opacity:.45}
 .fpt tbody tr:hover td{background:color-mix(in srgb,var(--gold) 6%,transparent)}
 .fpt tbody tr:hover th.fp-node{background:color-mix(in srgb,var(--gold) 8%,var(--panel))}
+.fpt tr.on th.fp-node,.fpt tr.on td{background:color-mix(in srgb,var(--gold) 14%,var(--panel))}
+.fpt tr.on th.fp-node{color:var(--gold)}
+#dgQuests th.fp-node{white-space:normal}
+.fpt td.dg-clear{color:#1eff00;font-weight:700}
+.fpt td.dg-done{color:var(--gold);font-weight:700}
+.fpt td.dg-log{color:#6ec8ff;font-weight:700}
+.fpt td.dg-open{color:var(--ink)}
+.dg-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.dg-tools .qmeta{margin:0}
+.dg-tools label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer}
+.dg-key{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:0;font-size:13px;color:var(--muted)}
+.dg-key b{font-weight:700}
+.dg-key .dg-clear{color:#1eff00}
+.dg-key .dg-log{color:#6ec8ff}
+.dg-key .dg-done{color:var(--gold)}
+.dg-key .dg-open{color:var(--ink)}
+.dg-scroll{max-height:440px}
+.shop li.fold{grid-template-columns:1fr}
+.shop li.fold button{font:inherit;font-size:13px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.shop li.fold button:hover{color:var(--ink)}
+.shop li.grp{grid-template-columns:1fr;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.shop li.grp:first-child{margin-top:0}
+.dg-picks{display:flex;gap:4px;flex-wrap:wrap}
+.dg-picks button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:6px 10px;border-radius:999px;cursor:pointer}
+.dg-picks button[aria-selected="true"]{background:var(--head);color:var(--headInk);border-color:transparent}
+.fpt .who2{display:block;font-size:11px;font-weight:500;color:var(--muted)}
 /* legacy */
 .lhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px}
 .score{font-family:var(--display);font-size:38px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -350,10 +377,15 @@ footer a:hover,footer a:focus-visible{text-decoration:underline}
 .herelbl{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--gold);border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px}
 .pl-side{display:grid;gap:14px}
 .shop{list-style:none;margin:0;padding:6px 14px 12px;display:grid;gap:4px;font-size:14px}
-.shop li{display:flex;justify-content:space-between;gap:10px}
-.shop li em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
-.shop li.mid{color:var(--muted)}
-.shop li.mid em{color:var(--muted);font-weight:500}
+.shop li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:baseline}
+.shop li small{grid-column:1;color:var(--muted);font-size:12px}
+.shop li em{grid-row:span 2;align-self:center;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.shop li.short em{color:var(--gold)}
+.shop li.have{opacity:.72}
+.shop li.have em{color:var(--good);font-weight:600}
+.shop li.mid small{font-style:italic}
+.pl-next{margin:0;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.pl-next b{font-weight:700}
 .tips{margin:0;padding:6px 14px 12px 32px;display:grid;gap:6px;font-size:14px}
 .pl-link{padding:0 14px 12px;font-size:14px;margin:0}
 
@@ -741,7 +773,7 @@ a.eq{cursor:pointer}
           <li><b>Medium Leather / Hide</b><span class="who"><span class="druid">Leif</span> +3</span><span class="src">Skinning level 20+ beasts (Wetlands, Redridge, Ashenvale).</span></li>
           <li><b>Coarse Thread, Salt, Gray Dye</b><span class="who vendor">Vendor</span><span class="src">Trade Supplies vendor in any city.</span></li>
         </ul>
-        <p class="hint foot">+3 = <span class="warlock soon">Fatal</span>, <span class="warrior soon">Keg Kenobi</span>, <span class="rogue soon">Sneaky Gnomes</span></p>
+        <p class="hint foot">+3 = <span class="warlock">Fatal</span>, <span class="warrior soon">Keg Kenobi</span>, <span class="rogue soon">Sneaky Gnomes</span></p>
       </div>
       <div class="card">
         <h3 data-id="murus">Blacksmithing <span class="own"><small class="paladin">Murus</small></span></h3>
@@ -753,7 +785,7 @@ a.eq{cursor:pointer}
           <li><b>Coarse Stone</b><span class="who"><span class="paladin">Murus</span> +3</span><span class="src">Comes out of tin veins.</span></li>
           <li><b>Weak Flux</b><span class="who vendor">Vendor</span><span class="src">Blacksmithing and engineering supply vendors.</span></li>
         </ul>
-        <p class="hint foot">+3 = <span class="priest soon">Corwyn</span>, <span class="hunter soon">Libertty</span>, <span class="warrior soon">Keg Kenobi</span></p>
+        <p class="hint foot">+3 = <span class="priest soon">Corwyn</span>, <span class="hunter">Libertty</span>, <span class="warrior soon">Keg Kenobi</span></p>
       </div>
       <div class="card">
         <h3 data-id="rum">Alchemy <span class="own"><small class="shaman">Rum</small></span></h3>
@@ -763,13 +795,13 @@ a.eq{cursor:pointer}
           <li><b>Mageroyal, Briarthorn</b><span class="who"><span class="shaman">Rum</span> +2</span><span class="src">Level 10–20 zones like Loch Modan and Darkshore.</span></li>
           <li><b>Vials</b><span class="who vendor">Vendor</span><span class="src">Trade Supplies or alchemy supply vendors.</span></li>
         </ul>
-        <p class="hint foot">+2 = <span class="rogue soon">Sneaky Gnomes</span>, <span class="mage soon">Redstone</span></p>
+        <p class="hint foot">+2 = <span class="rogue soon">Sneaky Gnomes</span>, <span class="mage">Redstone</span></p>
       </div>
       <div class="card">
         <h3 data-id="libertty">Engineering <span class="own"><small class="hunter">Libertty</small><span class="todo">Not learned</span></span></h3>
         <ul>
-          <li><b>Rough Blasting Powder</b><span class="who hunter soon">Libertty</span><span class="src">Made from Rough Stone out of his own copper veins.</span></li>
-          <li><b>Copper Bolts, Copper Tube</b><span class="who hunter soon">Libertty</span><span class="src">Made from his own Copper Bars. The tube also takes Weak Flux.</span></li>
+          <li><b>Rough Blasting Powder</b><span class="who hunter">Libertty</span><span class="src">Made from Rough Stone out of his own copper veins.</span></li>
+          <li><b>Copper Bolts, Copper Tube</b><span class="who hunter">Libertty</span><span class="src">Made from his own Copper Bars. The tube also takes Weak Flux.</span></li>
           <li><b>Linen Cloth</b><span class="who any">Everyone</span><span class="src">Used in a few early recipes.</span></li>
           <li><b>Wooden Stock, Weak Flux</b><span class="who vendor">Vendor</span><span class="src">Engineering supply vendors. The stock goes into his first gun.</span></li>
         </ul>
@@ -777,9 +809,9 @@ a.eq{cursor:pointer}
       <div class="card">
         <h3 data-id="fatal">Enchanting <span class="own"><small class="warlock">Fatal</small><span class="todo">Not learned</span></span></h3>
         <ul>
-          <li><b>Strange Dust</b><span class="who warlock soon">Fatal</span><span class="src">Disenchant low-level green gear. Everyone can mail him their spare greens.</span></li>
-          <li><b>Lesser Magic Essence</b><span class="who warlock soon">Fatal</span><span class="src">Disenchant low-level greens.</span></li>
-          <li><b>Small Glimmering Shard</b><span class="who warlock soon">Fatal</span><span class="src">Rarer disenchant result from blues and some greens.</span></li>
+          <li><b>Strange Dust</b><span class="who warlock">Fatal</span><span class="src">Disenchant low-level green gear. Everyone can mail him their spare greens.</span></li>
+          <li><b>Lesser Magic Essence</b><span class="who warlock">Fatal</span><span class="src">Disenchant low-level greens.</span></li>
+          <li><b>Small Glimmering Shard</b><span class="who warlock">Fatal</span><span class="src">Rarer disenchant result from blues and some greens.</span></li>
           <li><b>Copper Rod</b><span class="who paladin">Murus</span><span class="src">Murus crafts it. Fatal needs it, plus a Mote of Magic, for the Runed Copper Rod that starts Enchanting.</span></li>
         </ul>
       </div>
@@ -803,13 +835,13 @@ a.eq{cursor:pointer}
     <div class="pl-tabs" role="tablist" id="plTabs"></div>
     <div class="pl" id="plBody"></div>
     <p class="hint" id="plEmpty" hidden>No craft steps for this character.</p>
-    <p class="hint">Craft counts are averages from Wowhead's routes, so expect to need a few more or a few less. Working Overtime in the Legacy tree cuts the number of crafts. Rows that end past 150 are shown in full.</p>
+    <p class="hint">Counts are Wowhead averages, scaled to the points left in the current step. The list subtracts mats already in bags and banks. Working Overtime still saves some crafts. Rows that end past 150 are shown in full.</p>
   </section>
 
   <section id="skills" data-char>
     <div class="sh"><h2>Skills &amp; recipes</h2><p>Read from the Altoholic scan on Nov 12. Keg Kenobi and Sneaky Gnomes haven't been scanned yet.</p></div>
     <div class="skgrid" id="skGrid"></div>
-    <p class="hint">Recipe colors are what the game reported at scan time. Orange and yellow still give skill-ups, green sometimes, grey never. DataStore didn't save the Blacksmithing or Leatherworking numbers, so those two are estimated from recipe colors. A profession's recipes only show up after you open its window once with the addon on.</p>
+    <p class="hint">Recipe colors are what the game reported at scan time. Orange and yellow still give skill-ups, green sometimes, grey never. A profession's recipes only show up after you open its window once with the addon on.</p>
   </section>
 
   <section id="quests" data-char>
@@ -840,7 +872,7 @@ a.eq{cursor:pointer}
 
 
   <section id="roster" data-home>
-    <div class="sh"><h2>Character select</h2><p>Pick a character, then Enter World — Armory sheet, journeys, and gear tips wait inside.</p></div>
+    <div class="sh"><h2>Character select</h2><p>Pick a character, then Enter World. The journey is the first page inside.</p></div>
     <div class="legend"><span class="tag g">Gathering</span><span class="tag c">Crafting</span><span><span class="rchip tank">2 Tanks</span> <span class="rchip heal">2 Healers</span> <span class="rchip dps">5 DPS</span></span></div>
     <div class="login">
       <div class="login-list" id="stand" role="listbox" aria-label="Characters"></div>
@@ -880,6 +912,20 @@ a.eq{cursor:pointer}
     </section>
   </div>
 
+  <section id="dungeons" data-home>
+    <div class="sh"><h2>Dungeons</h2><p>Hall of Thanes through Scarlet Monastery, plus Excavation Site in the Wetlands and Alcaz Prison off Theramore. A check means that clear quest is turned in. Questie doesn't store a lockout, so a run with no turn-in still looks open.</p></div>
+    <ul class="dg-key"><li><b class="dg-clear">✓</b> clear turned in</li><li><b class="dg-log">●</b> clear in the log</li><li><b class="dg-open">○</b> clear can be picked up</li><li><b class="dg-done">2</b> other quests turned in</li><li><b>·</b> too low</li><li><b>lock</b> previous step</li><li><b>—</b> wrong class</li><li><b>H</b> Horde</li></ul>
+    <div class="fp-stats" id="dgStats"></div>
+    <div class="fp-wrap"><table class="fpt" id="dgTable"><thead></thead><tbody></tbody></table></div>
+    <div class="dg-picks" role="tablist" id="dgPicks" aria-label="Dungeon quests"></div>
+    <div class="dg-tools">
+      <p class="hint qmeta" id="dgMeta"></p>
+      <label><input type="checkbox" id="dgDone"> Hide finished</label>
+      <label><input type="checkbox" id="dgHorde"> Horde quests</label>
+    </div>
+    <div class="fp-wrap dg-scroll"><table class="fpt" id="dgQuests"><thead></thead><tbody></tbody></table></div>
+  </section>
+
   <details class="ledger" data-home id="ledger">
     <summary>Ledger · gold, auction, bags, addons, Legacy</summary>
     <div class="ledger-body">
@@ -890,14 +936,14 @@ a.eq{cursor:pointer}
   </section>
 
   <section id="market" data-home>
-    <div class="sh"><h2>Auction House</h2><p>Auctionator full scan on Nov 17 at 5:31 PM. Prices are the lowest buyout for each item.</p></div>
+    <div class="sh"><h2>Auction House</h2><p>Auctionator full scan on Dec 14 at 2:57 AM. Prices are the lowest buyout for each item.</p></div>
     <div class="stats">
-      <div class="stat"><b>1</b><span>Items priced</span></div>
-      <div class="stat"><b>9g 54s</b><span>Everything you hold, at AH prices</span></div>
-      <div class="stat"><b>3g 22s</b><span>Gold on hand</span></div>
+      <div class="stat"><b>25,849</b><span>Items priced</span></div>
+      <div class="stat"><b>22g 88s</b><span>Everything you hold, at AH prices</span></div>
+      <div class="stat"><b>7g 16s</b><span>Gold on hand</span></div>
       <div class="stat"><b id="mkScanned">7<small> / 9</small></b><span>Characters scanned</span></div>
     </div>
-    <div class="callout"><p><b>Sell the scarce stacks, and buy the common mats.</b> Linen is 21c with 17,716 listed, Light Leather 26c, Copper Bar 1s.</p><p>What you hold prices to 9g 54s, against 3g 22s on hand. Those mats still get the crafts to 150, and buying them costs less than the riding fund.</p></div>
+    <div class="callout"><p><b>Sell the scarce stacks, and buy the common mats.</b> Linen is 21c with 33,859 listed, Light Leather 30c, Copper Bar 1s 14c.</p><p>What you hold prices to 22g 88s, against 7g 16s on hand. Those mats still get the crafts to 150, and buying them costs less than the riding fund.</p></div>
     <div class="rules">
       <div class="card"><h3>Worth listing</h3><ul class="sell" id="mkSell"></ul></div>
       <div class="card"><h3>Keep for crafting</h3><ul class="sell" id="mkKeep"></ul></div>
@@ -991,7 +1037,7 @@ const chars=[
   {id:"fatal",sk:[73,0],name:"Fatal Segfault",short:"Fatal",lvl:6,cls:"Warlock",k:"warlock",zone:"Dun Morogh",rl:["dps","Affliction","Ranged DPS","Affliction","affliction-warlock","warlock-leveling"],p:[["Skinning","g"],["Enchanting","c",true]]},
   {id:"libertty",sk:[4,0],name:"Libertty Bibertty",short:"Libertty",lvl:6,cls:"Hunter",k:"hunter",zone:"Elwynn Forest",rl:["dps","Beast Mastery","Ranged DPS","Beast Mastery","beast-mastery-hunter","hunter-leveling"],p:[["Mining","g"],["Engineering","c",true]]},
   {id:"corwyn",name:"Corwyn Shadowalker",short:"Corwyn",lvl:6,cls:"Priest",k:"priest",zone:"Ironforge",rl:["heal","Holy","Main healer","Shadow, then one respec for dungeons","holy-priest","priest-leveling"],p:[["Mining","g",true,"Has Skinning 15 instead"],["Tailoring","c",true]]},
-  {id:"redstone",name:"Redstone Creditunion",short:"Redstone",sub:"Bank alt",lvl:1,cls:"Mage",k:"mage",zone:"Stormwind City",rl:["dps","Frost","Ranged DPS and portals","Frost","frost-mage","mage-leveling"],p:[["Herbalism","g",true,"Optional"],null]},
+  {id:"redstone",sk:[12,4],name:"Redstone Creditunion",short:"Redstone",sub:"Bank alt",lvl:6,cls:"Mage",k:"mage",zone:"Lion's Pride Inn",rl:["dps","Frost","Ranged DPS and portals","Frost","frost-mage","mage-leveling"],p:[["Herbalism","g"],["Skinning","g"]]},
   {id:"warrior",name:"Keg Kenobi",short:"Keg Kenobi",lvl:1,cls:"Warrior",k:"warrior",zone:"",rl:["dps","Fury","Melee DPS, backup tank","Arms, then one respec at 60","fury-warrior","warrior-leveling"],p:[["Mining","g",true],["Skinning","g",true]]},
   {id:"rogue",name:"Sneaky Gnomes",short:"Sneaky Gnomes",lvl:1,cls:"Rogue",k:"rogue",zone:"",rl:["dps","Combat","Melee DPS","Combat","combat-rogue","rogue-leveling"],p:[["Herbalism","g",true],["Skinning","g",true]]}
 ];
@@ -1066,22 +1112,45 @@ function bars(){
   });
 }
 
+function craftBlurb(c){
+  const ci=craftIdx(c);
+  if(ci<0||c.p[ci][2]||typeof PL==="undefined") return "";
+  const d=PL[c.p[ci][0]];
+  if(!d) return "";
+  const skill=skillOf(c,ci);
+  const step=d.steps.find(s=>skill<s[1]);
+  if(!step) return "";
+  const plan=guidePlan(d,skill);
+  const left=plan.make;
+  return `Next craft: ${step[2]}${left?` ×${left}`:""}`;
+}
+
 /* Next up / journeys */
+function sessionLine(text){
+  const bits=String(text||"").split(/(?<=\.)\s+/).map(s=>s.trim()).filter(Boolean);
+  const skip=s=>/^You're \d+/.test(s)||/^(Leatherworking|Blacksmithing|Mining|Herbalism|Alchemy|Enchanting|Skinning|Tailoring|Engineering) is \d+/.test(s);
+  return bits.find(s=>/in the log|mail|kill |turns? in|send |train |still need|in the bank|isn't trained/i.test(s))
+    ||bits.find(s=>!skip(s))
+    ||bits[0]
+    ||"";
+}
 function nextUp(){
   const list=[...chars].sort((a,b)=>lvlOf(b)-lvlOf(a));
   const esc=s=>String(s).replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
+  const abbr={Leatherworking:"LW",Blacksmithing:"BS",Alchemy:"Alc",Enchanting:"Ench",Tailoring:"Tail",Engineering:"Eng"};
   document.getElementById("nextUp").innerHTML=list.map(c=>{
     const l=lvlOf(c), ci=craftIdx(c);
-    const step=(typeof ROUTES!=="undefined"&&ROUTES[c.id]&&ROUTES[c.id][0])||null;
+    const routes=(typeof ROUTES!=="undefined"&&ROUTES[c.id])||[];
     const items=[];
-    items.push(l>=25?`<li class="done"><div class="row"><span>Level 25 done</span><span>✓</span></div></li>`
-      :`<li><div class="row"><span>Reach level 25</span><span>${25-l} to go</span></div></li>`);
-    if(ci>=0){const s=skillOf(c,ci), n=c.p[ci][0];
-      items.push(s>=150?`<li class="done"><div class="row"><span>${n} 150 done</span><span>✓</span></div></li>`
-        :`<li><div class="row"><span>${n} to 150</span><span>${s}/150</span></div></li>`)}
-    if(step) items.push(`<li><div class="row"><span>${esc(step[0])}</span><span></span></div></li>`);
+    routes.forEach(([title,text],i)=>{
+      if(i&&!/mail|dungeon/i.test(title)) return;
+      items.push(`<li><div class="row"><span><b>${esc(title)}</b> ${esc(sessionLine(text))}</span><span></span></div></li>`);
+    });
+    const craft=craftBlurb(c);
+    if(craft) items.push(`<li><div class="row"><span>${esc(craft)}</span><span></span></div></li>`);
     const train=c.p.filter(p=>p&&p[2]&&p[3]!=="Optional").map(p=>p[0]);
-    return `<div class="nx" style="--cc:var(--${c.k})"><header><b>${esc(c.short)}</b><span>Lv ${l}</span></header><div class="nx-body"><ul>${items.join("")}</ul>${train.length?`<span class="train">Train ${esc(train.join(" and "))}</span>`:""}</div><button type="button" class="nx-go" data-open="${c.id}">Route</button></div>`;
+    const skill=ci>=0?` · ${abbr[c.p[ci][0]]||c.p[ci][0]} ${c.p[ci][2]?"—":`${skillOf(c,ci)}/150`}`:"";
+    return `<div class="nx" style="--cc:var(--${c.k})"><header><b>${esc(c.short)}</b><span>Lv ${l}${skill}</span></header><div class="nx-body"><ul>${items.join("")}</ul>${train.length?`<span class="train">Train ${esc(train.join(" and "))}</span>`:""}</div><button type="button" class="nx-go" data-open="${c.id}" data-from="next">Journey</button></div>`;
   }).join("");
 }
 
@@ -1248,27 +1317,140 @@ Object.entries(ADDONS).forEach(([box,list])=>{
 
 /* Profession leveling */
 const WH="https://www.wowhead.com/forever/profession-leveling-guides/";
+const VENDOR=new Set(["Coarse Thread","Fine Thread","Salt","Gray Dye","Green Dye","Blue Dye","Bleach","Empty Vial","Leaded Vial","Weak Flux","Strong Flux","Simple Wood"]);
 let plTab=store["pl-tab"]||"Leatherworking";
+function stepFrac(step,skill){
+  const [a,b]=step;
+  if(skill>=b) return 0;
+  if(skill<=a||b<=a) return 1;
+  return (b-skill)/(b-a);
+}
+function matsOnHand(){
+  const hold={};
+  for(const [id,rows] of Object.entries(INV||{})){
+    for(const [name,qty,loc] of rows||[]){
+      if(!hold[name]) hold[name]={tot:0,who:{}};
+      hold[name].tot+=qty;
+      if(!hold[name].who[id]) hold[name].who[id]={bags:0,bank:0};
+      hold[name].who[id][loc==="bank"?"bank":"bags"]+=qty;
+    }
+  }
+  return hold;
+}
+function laterUse(steps,hereIdx,recipe){
+  let q=0;
+  steps.forEach((s,i)=>{
+    if(i<=hereIdx) return;
+    s[4].forEach(([n,it])=>{if(it===recipe) q+=n});
+  });
+  return q;
+}
+function guidePlan(guide,skill){
+  const hereIdx=guide.steps.findIndex(s=>skill<s[1]);
+  const here=hereIdx>=0?guide.steps[hereIdx]:null;
+  const need={};
+  let make=0, skillLeft=0;
+  if(here){
+    const have=(matsOnHand()[here[2]]||{tot:0}).tot;
+    skillLeft=here[3]?Math.max(1,Math.ceil(here[3]*stepFrac(here,skill))):0;
+    make=Math.max(skillLeft,Math.max(0,laterUse(guide.steps,hereIdx,here[2])-have));
+    guide.steps.forEach((s,i)=>{
+      if(i<hereIdx) return;
+      const frac=i===hereIdx&&s[3]?make/s[3]:i===hereIdx?stepFrac(s,skill):1;
+      s[4].forEach(([q,it])=>{need[it]=(need[it]||0)+Math.ceil(q*frac)});
+    });
+  }
+  return {need,hereIdx,here,make,skillLeft};
+}
+function professionPlans(){
+  const plans=[];
+  for(const [name,guide] of Object.entries(PL)){
+    const who=chars.find(x=>x.id===guide.who);
+    if(!who) continue;
+    const idx=craftIdx(who);
+    if(idx<0) continue;
+    const learned=!who.p[idx][2];
+    plans.push({name,who,learned,guide,...guidePlan(guide,learned?skillOf(who,idx):0)});
+  }
+  return plans;
+}
 function plRender(){
   const tabs=document.getElementById("plTabs");
   tabs.innerHTML=Object.entries(PL).map(([n,d])=>`<button role="tab" aria-selected="${n===plTab}" data-p="${n}" style="--cc:var(--${d.k})"><i></i>${n}</button>`).join("");
   tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{plTab=b.dataset.p;store["pl-tab"]=plTab;save();plRender()});
   const d=PL[plTab], c=chars.find(x=>x.id===d.who), ci=craftIdx(c), skill=skillOf(c,ci), learned=!c.p[ci][2];
-  const hereIdx=d.steps.findIndex(s=>skill<s[1]);
+  const esc=s=>String(s??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]));
+  const plans=professionPlans();
+  const mine=plans.find(p=>p.name===plTab);
+  const hereIdx=mine?mine.hereIdx:-1;
+  const hold=matsOnHand();
+  const claim=item=>{
+    const have=hold[item]?hold[item].tot:0;
+    const users=plans.filter(p=>(p.need[item]||0)>0).sort((a,b)=>(b.need[item]-a.need[item])||(b.learned-a.learned)||a.name.localeCompare(b.name));
+    let left=have;
+    const got={};
+    users.forEach(p=>{const take=Math.min(left,p.need[item]);got[p.name]=take;left-=take});
+    return {have,got,users};
+  };
+  const whoLine=(row)=>{
+    const bits=Object.entries(row.who).map(([id,loc])=>{
+      const w=chars.find(x=>x.id===id);
+      const bags=loc.bags||0, bank=loc.bank||0;
+      const place=bags&&bank?`${bags+bank} (${bags} bags, ${bank} bank)`:bank?`${bank} bank`:`${bags} bags`;
+      return {tot:bags+bank,text:`${w?w.short:id} ${place}`};
+    }).sort((a,b)=>b.tot-a.tot).map(x=>x.text);
+    const share=claim(row.it);
+    const also=share.users.filter(p=>p.name!==plTab&&(share.got[p.name]||0)>0).map(p=>`${p.who.short}'s ${p.name}${p.learned?"":" (not trained)"}`);
+    const where=bits.length?bits.join(", "):row.mid?"Craft these":row.vendor?"Buy from a vendor":"Nobody has any";
+    return also.length?`${where}. Also ${also.join(", ")}`:where;
+  };
   const steps=d.steps.map((s,i)=>{const [a,b,rcp,n,m]=s;
     const cls=i<hereIdx||hereIdx<0?"done":i===hereIdx?"here":"";
+    const left=i===hereIdx?mine.make:n;
     const mats=m.length?m.map(([q,it])=>`${q} ${it}`).join(", "):"Disenchant any green or better item";
-    return `<li class="${cls}"><span class="rng">${a}–${b}</span><span class="rcp">${rcp}${n?`<small>×${n}</small>`:""}${i===hereIdx?'<span class="herelbl">You are here</span>':""}</span><span class="mt">${mats}</span></li>`}).join("");
-  const tot={}; d.steps.filter(s=>s[0]<150).forEach(s=>s[4].forEach(([q,it])=>{tot[it]=(tot[it]||0)+q}));
-  const remaining={}; d.steps.forEach((s,i)=>{if(i>=hereIdx&&hereIdx>=0)s[4].forEach(([q,it])=>{remaining[it]=(remaining[it]||0)+q})});
-  const list=hereIdx<0?{}:hereIdx>0?remaining:tot;
-  const shop=Object.entries(list).sort((a,b)=>d.mid.includes(a[0])-d.mid.includes(b[0])||b[1]-a[1]).map(([it,q])=>`<li class="${d.mid.includes(it)?"mid":""}"><span>${it}${d.mid.includes(it)?" (you make these)":""}</span><em>${q}</em></li>`).join("");
+    return `<li class="${cls}"><span class="rng">${a}–${b}</span><span class="rcp">${esc(rcp)}${left?`<small>×${left}${i===hereIdx?" to make":""}</small>`:""}${i===hereIdx?'<span class="herelbl">You are here</span>':""}</span><span class="mt">${esc(mats)}</span></li>`}).join("");
+  const rows=Object.entries(mine?mine.need:{}).map(([it,q])=>{
+    const bag=hold[it];
+    const share=claim(it);
+    return {it,q,have:share.have,short:Math.max(0,q-(share.got[plTab]||0)),who:bag?bag.who:{},mid:d.mid.includes(it),vendor:VENDOR.has(it)};
+  }).sort((a,b)=>(b.short>0)-(a.short>0)||b.short-a.short||a.it.localeCompare(b.it));
+  const shortRows=rows.filter(r=>r.short);
+  const haveRows=rows.filter(r=>!r.short);
+  const shopItem=row=>{
+    const cls=row.short?(row.mid?"short mid":"short"):"have";
+    const mark=row.short?`${row.short} short`:"covered";
+    const own=Math.max(0,row.q-row.have);
+    const share=claim(row.it);
+    const takers=share.users.filter(p=>p.name!==plTab&&(share.got[p.name]||0)>0);
+    const named=takers.map(p=>`${p.who.short}'s ${p.name}${p.learned?"":" (not trained)"}`).join(" and ");
+    const verb=takers.length===1?"claims":"claim";
+    const held=row.short>own?` ${named||"Other routes"} ${verb} ${row.short-own} of that first.`:"";
+    return `<li class="${cls}"><span>${esc(row.it)}${row.mid?" (you make these)":""}</span><small>${esc(whoLine(row))} · ${row.have} on hand, ${row.q} for this route.${held}</small><em>${mark}</em></li>`;
+  };
+  const haveOpen=!!store["pl-have"];
+  const here=mine?mine.here:null;
+  const thisMats=here?(here[4]||[]):[];
+  const thisItems=new Set(thisMats.map(m=>m[1]));
+  const order=new Map(thisMats.map((m,i)=>[m[1],i]));
+  const thisRows=shortRows.filter(r=>thisItems.has(r.it)).sort((a,b)=>(order.get(a.it)??99)-(order.get(b.it)??99));
+  const laterRows=shortRows.filter(r=>!thisItems.has(r.it));
+  const leftNow=mine?mine.make:0;
+  const skillNote=mine&&mine.skillLeft&&leftNow>mine.skillLeft?` ${mine.skillLeft} of those still give a skill point.`:"";
+  const next=here?`<p class="pl-next"><b>Next:</b> ${esc(here[2])}${leftNow?` ×${leftNow}`:""}.${skillNote}${learned?"":" Train it before the first craft."}</p>`:"";
+  const head=hereIdx<0?"Done":thisRows.length?`${thisRows.length} short for this step`:"This step is covered";
+  const thisBlock=here?`<li class="grp">This step</li>${thisRows.length?thisRows.map(shopItem).join(""):'<li class="have"><span>Nothing short for this craft.</span></li>'}`:"";
+  const laterBlock=laterRows.length?`<li class="grp">Later</li>${laterRows.map(shopItem).join("")}`:"";
+  const elsewhere=haveRows.some(row=>Object.keys(row.who).some(id=>id!==d.who));
+  const coverLabel=`${haveRows.length} already covered${elsewhere?", still on other characters":""}`;
+  const covered=haveRows.length?`<li class="fold"><button type="button" id="plHave">${coverLabel}</button></li>${haveOpen?haveRows.map(shopItem).join(""):""}`:"";
+  const shop=thisBlock+laterBlock+covered;
   document.getElementById("plBody").innerHTML=`
-    <div class="card"><div class="pl-head"><b class="${d.k}">${plTab}</b><span>${c.short} · skill ${skill}${learned?"":" · not learned yet"}</span></div><ol class="pl-steps">${steps}</ol></div>
+    <div class="card"><div class="pl-head"><b class="${d.k}">${esc(plTab)}</b><span>${esc(c.short)} · skill ${skill}${c.p[ci][2]?" · not learned yet":""}</span></div>${next}<ol class="pl-steps">${steps}</ol></div>
     <div class="pl-side">
-      <div class="card"><h3>${hereIdx>0?"Still to gather":"Shopping list to 150"}</h3><ul class="shop">${shop||'<li><span>Nothing left. Nice.</span></li>'}</ul></div>
-      <div class="card"><h3>Tips</h3><ul class="tips">${d.tips.map(t=>`<li>${t}</li>`).join("")}</ul><p class="pl-link"><a href="${WH}${d.slug}" target="_blank" rel="noopener">Full guide on Wowhead ↗</a></p></div>
+      <div class="card"><h3>${head}</h3><ul class="shop">${shop||'<li><span>Nothing left. Nice.</span></li>'}</ul></div>
+      <div class="card"><h3>Tips</h3><ul class="tips">${d.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p class="pl-link"><a href="${WH}${d.slug}" target="_blank" rel="noopener">Full guide on Wowhead ↗</a></p></div>
     </div>`;
+  document.getElementById("plHave")?.addEventListener("click",()=>{store["pl-have"]=!store["pl-have"];save();plRender()});
 }
 
 const INV=GENERATED.inv;
@@ -1284,19 +1466,19 @@ document.getElementById("useScan").onclick=()=>{
 
 const SK=[
  {id:"murus",profs:[["Blacksmithing","~65",150,"est","c"],["Mining",78,150,"","g"],["Cooking",99,150,"","s"],["Fishing",76,150,"","s"],["First Aid",1,75,"","s"]],
-  rec:[["Blacksmithing",{o:["Copper Chain Belt","Runed Copper Gauntlets","Runed Copper Pants","Gemmed Copper Gauntlets","Heavy Copper Maul"],y:["Copper Chain Pants","Copper Chain Boots","Copper Shortsword"],gr:["Rough Grinding Stone"],gy:["Rough Sharpening Stone","Rough Weightstone","Copper Bracers","Rough Copper Vest"]},4]],
+  rec:[],
   flag:"Open the Mining and Cooking windows once so their recipes get recorded."},
  {id:"leif",profs:[["Leatherworking","~65",150,"est","c"],["Skinning",90,150,"","g"],["Fishing",107,150,"","s"],["Cooking",61,75,"","s"],["First Aid",34,75,"","s"]],
-  rec:[["Leatherworking",{y:["Handstitched Leather Belt","Light Leather Quiver","Small Brown Pouch"],gr:["Handstitched Leather Boots","Handstitched Leather Pants","Handstitched Leather Vest","Handstitched Leather Cloak","Handstitched Leather Bracers","Cured Light Hide"],gy:["Light Armor Kit","Light Leather"]},3]],
-  flag:"No orange recipes left. Visit the trainer for Embossed Leather Gloves and the next tier."},
+  rec:[],
+  flag:"At 99. Make extra Fine Leather Belts before this step ends. Later belts need 25 of them, and nobody has one yet."},
  {id:"rum",profs:[["Alchemy",75,75,"","c"],["Herbalism",75,150,"","g"],["Cooking",7,75,"","s"],["Fishing",1,75,"","s"]],
   rec:[["Alchemy",{o:["Elixir of Lion's Strength","Minor Mana Potion","Minor Troll's Blood Elixir","Elixir of Minor Defense"]},3]],
-  flag:"Alchemy is capped at 75. Train Journeyman Alchemy to keep going."},
+  flag:"Journeyman is trained, 75/150. Peacebloom is covered. Next is Elixir of Minor Fortitude, and Earthroot is the herb still short."},
  {id:"fatal",profs:[["Skinning",73,75,"","g"]],rec:[],flag:"Enchanting is trained. Skinning is past the apprentice cap."},
  {id:"libertty",profs:[["Mining",4,75,"","g"],["Cooking",19,75,"","s"],["Fishing",28,75,"","s"]],
   rec:[["Mining",{o:["Smelt Copper"]},0],["Cooking",{o:["Charred Wolf Meat","Roasted Boar Meat","Brilliant Smallfish","Herb Baked Egg"]},1]],flag:"Engineering isn't learned yet."},
- {id:"corwyn",profs:[["Skinning",15,75,"","g"]],rec:[],flag:"Tailoring is trained. Skinning is still in the Mining slot, so drop Skinning for Mining when you can."},
- {id:"redstone",profs:[],rec:[],flag:""}
+ {id:"corwyn",profs:[["Skinning",15,75,"","g"]],rec:[],flag:"Tailoring is not trained yet. Skinning is 100. Corwyn is holding the linen for the first bolts."},
+ {id:"redstone",profs:[["Herbalism",12,75,"","g"],["Skinning",4,75,"","g"]],rec:[],flag:"Bank alt. Herbs and skins go to the crafters; keep leveling light."}
 ];
 function applySkills(){
   if(!GENERATED.chars) return;
@@ -1496,11 +1678,122 @@ function flightsRender(){
   }
   table.querySelector("tbody").innerHTML=body.join("");
 }
+const CLASS_BIT={leif:1024,murus:2,rum:64,fatal:256,libertty:4,corwyn:16,redstone:128,warrior:1,rogue:8};
+function bitOn(mask,bit){return !mask||Math.floor(mask/bit)%2===1}
+function dgIds(quest){return [quest[0], ...(quest[10]||[])]}
+function dgState(c,quest,done,log){
+  const ids=dgIds(quest);
+  const [,,,req,classes,clear,preAny,preAll,exclusive]=quest;
+  if(!GENERATED.chars?.[c.id]&&!done.size) return "none";
+  if(ids.some(id=>done.has(id))) return clear?"clear":"done";
+  if(quest[11]===0) return "race";
+  if(classes&&!bitOn(classes,CLASS_BIT[c.id]||0)) return "class";
+  if(ids.some(id=>log.has(id))) return "log";
+  if((req||1)>lvlOf(c)) return "low";
+  if((preAll||[]).some(pid=>!done.has(pid))) return "lock";
+  if((preAny||[]).length&&!(preAny||[]).some(pid=>done.has(pid))) return "lock";
+  if((exclusive||[]).some(pid=>done.has(pid)||log.has(pid))) return "lock";
+  return "open";
+}
+function dungeonsRender(){
+  const table=document.getElementById("dgTable");
+  const quests=document.getElementById("dgQuests");
+  const stats=document.getElementById("dgStats");
+  const picks=document.getElementById("dgPicks");
+  const meta=document.getElementById("dgMeta");
+  if(!table||!quests) return;
+  const data=GENERATED.dungeons;
+  const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  const list=data?.dungeons||[];
+  if(!list.length){
+    if(stats) stats.textContent="";
+    table.querySelector("tbody").innerHTML=`<tr><td>No dungeon quests in this scan yet.</td></tr>`;
+    return;
+  }
+  const sets={};
+  for(const c of chars){
+    sets[c.id]={done:new Set(data.done?.[c.id]||[]),log:new Set(data.log?.[c.id]||[])};
+  }
+  const cell={clear:["dg-clear","✓"],done:["dg-done","1"],log:["dg-log","●"],open:["dg-open","○"],low:["fp-no","·"],lock:["fp-no","lock"],class:["fp-no","—"],race:["fp-no","H"],none:["fp-no","·"]};
+  const label={clear:"clear turned in",done:"turned in",log:"in the log",open:"can pick up",low:"too low",lock:"missing a prerequisite",class:"wrong class",race:"Horde quest",none:"not scanned"};
+  let clears=0;
+  for(const dungeon of list){
+    const bosses=dungeon.quests.filter(q=>q[5]);
+    for(const c of chars){
+      if(!GENERATED.chars?.[c.id]) continue;
+      const mine=bosses.filter(q=>q[11]!==0&&(!q[4]||bitOn(q[4],CLASS_BIT[c.id]||0)));
+      const got=mine.filter(q=>dgIds(q).some(id=>sets[c.id].done.has(id)));
+      if(mine.length&&got.length===mine.length) clears++;
+    }
+  }
+  if(stats) stats.innerHTML=`<span><b>${clears}</b> clears</span><span><b>${list.reduce((n,d)=>n+d.quests.length,0)}</b> dungeon quests</span>`;
+  let key=store["dg-key"]||list[0].key;
+  if(!list.some(d=>d.key===key)) key=list[0].key;
+  const charHead=c=>`<th class="fp-char"><button type="button" class="openchar" data-open="${c.id}" style="color:var(--${c.k})">${esc(c.short)}</button><span class="who2">${GENERATED.chars?.[c.id]?lvlOf(c):"—"}</span></th>`;
+  table.querySelector("thead").innerHTML=`<tr><th class="fp-node">Dungeon</th>${chars.map(charHead).join("")}</tr>`;
+  table.querySelector("tbody").innerHTML=list.map(dungeon=>{
+      const bosses=dungeon.quests.filter(q=>q[5]);
+      return `<tr class="${dungeon.key===key?"on":""}"><th class="fp-node"><button type="button" class="openchar" data-dg="${dungeon.key}">${esc(dungeon.name)}</button><span class="who2">Lv ${dungeon.lvl}</span></th>${chars.map(c=>{
+      const bag=sets[c.id];
+      const states=dungeon.quests.map(q=>dgState(c,q,bag.done,bag.log));
+      const bossStates=bosses.map(q=>dgState(c,q,bag.done,bag.log)).filter(s=>s!=="class"&&s!=="none"&&s!=="race");
+      const doneN=states.filter(s=>s==="done"||s==="clear").length;
+      const logN=states.filter(s=>s==="log").length;
+      const openN=states.filter(s=>s==="open").length;
+      const cleared=bossStates.length>0&&bossStates.every(s=>s==="clear"||s==="done");
+      const side=[doneN?`${doneN} turned in`:"",logN?`${logN} in the log`:""].filter(Boolean).join(", ");
+      const withSide=tip=>side?`${tip}. ${side}`:tip;
+      let cls="fp-no", mark="·", tip="nothing started";
+      if(!GENERATED.chars?.[c.id]){cls="fp-no"; mark="·"; tip="not scanned"}
+      else if(bossStates.length&&cleared){cls="dg-clear"; mark="✓"; tip=withSide("clear turned in")}
+      else if(bossStates.includes("log")){cls="dg-log"; mark="●"; tip=withSide("clear in the log")}
+      else if(bossStates.includes("open")){cls="dg-open"; mark="○"; tip=withSide("clear can be picked up")}
+      else if(bossStates.includes("lock")){cls="fp-no"; mark="lock"; tip=withSide("clear needs the previous step")}
+      else if(bossStates.length&&bossStates.every(s=>s==="low")){cls="fp-no"; mark="·"; tip="too low"}
+      else if(logN){cls="dg-log"; mark="●"; tip=withSide("in the log")}
+      else if(openN){cls="dg-open"; mark="○"; tip=withSide("can pick up")}
+      else if(doneN){cls="dg-done"; mark=String(doneN); tip=`${doneN} turned in`}
+      else if(states.some(s=>s==="lock")){cls="fp-no"; mark="lock"; tip="previous step missing"}
+      else if(states.some(s=>s==="low")){cls="fp-no"; mark="·"; tip="too low"}
+      return `<td class="${cls}" title="${esc(c.short)} · ${esc(dungeon.name)} · ${esc(tip)}">${mark}</td>`;
+    }).join("")}</tr>`;
+  }).join("");
+  picks.innerHTML=list.map(d=>`<button type="button" role="tab" aria-selected="${d.key===key}" data-dg="${d.key}">${esc(d.name)}</button>`).join("");
+  picks.querySelectorAll("button").forEach(b=>b.onclick=()=>{store["dg-key"]=b.dataset.dg; save(); dungeonsRender()});
+  table.querySelectorAll("[data-dg]").forEach(b=>b.onclick=()=>{store["dg-key"]=b.dataset.dg; save(); dungeonsRender()});
+  const dungeon=list.find(d=>d.key===key)||list[0];
+  const hideDone=store["dg-done"]!==false;
+  const showHorde=!!store["dg-horde"];
+  const doneBox=document.getElementById("dgDone");
+  const hordeBox=document.getElementById("dgHorde");
+  if(doneBox) doneBox.checked=hideDone;
+  if(hordeBox) hordeBox.checked=showHorde;
+  const idle=q=>{
+    const live=chars.filter(c=>GENERATED.chars?.[c.id]).map(c=>dgState(c,q,sets[c.id].done,sets[c.id].log)).filter(s=>s!=="race"&&s!=="class"&&s!=="none");
+    const turned=live.filter(s=>s==="done"||s==="clear");
+    return turned.length>0&&live.every(s=>s==="done"||s==="clear"||s==="low");
+  };
+  const rows=dungeon.quests.filter(q=>(showHorde||q[11]!==0)&&(!hideDone||!idle(q)));
+  if(meta) meta.textContent=`${rows.length} of ${dungeon.quests.length} ${dungeon.name} quests`;
+  quests.querySelector("thead").innerHTML=`<tr><th class="fp-node">Quest</th>${chars.map(charHead).join("")}</tr>`;
+  quests.querySelector("tbody").innerHTML=rows.map(q=>{
+    const name=q[1], level=q[2], desc=q[9];
+    const twins=rows.filter(other=>other[1]===name);
+    const split=twins.some(other=>other[11]!==q[11]);
+    const sub=[level?`Lv ${level}`:"",split?(q[11]===0?"Horde":"Alliance"):"",desc].filter(Boolean).join(" · ");
+    return `<tr><th class="fp-node" title="${esc(desc)}">${esc(name)}${q[5]?' <b class="dg-clear">clear</b>':""}${sub?` <span class="who2">${esc(sub)}</span>`:""}</th>${chars.map(c=>{
+      const state=dgState(c,q,sets[c.id].done,sets[c.id].log);
+      const [cls,mark]=cell[state]||cell.none;
+      return `<td class="${cls}" title="${esc(c.short)} · ${esc(name)} · ${label[state]||state}">${mark}</td>`;
+    }).join("")}</tr>`;
+  }).join("")||`<tr><td>Nothing left in this view. Show Horde quests, or uncheck Hide finished.</td></tr>`;
+}
 qRender();
 gRender();
 rRender();
 standRender();
 flightsRender();
+dungeonsRender();
 const recWord={o:"Orange",y:"Yellow",gr:"Green",gy:"Grey"};
 document.getElementById("skGrid").innerHTML=SK.map(s=>{const c=chars.find(x=>x.id===s.id);
   const profs=s.profs.length?`<ul class="sk-profs">${s.profs.map(([n,v,max,est,t])=>{const num=typeof v==="number"?v:parseInt(String(v).replace("~",""),10);
@@ -1511,35 +1804,46 @@ document.getElementById("skGrid").innerHTML=SK.map(s=>{const c=chars.find(x=>x.i
 
 /* Market */
 const SELL=[
- ["Frilled Lichen",1,"rum",2450,686,""],
- ["Shadowgem",5,"redstone",260,579,""],
- ["Copper Chain Boots",1,"redstone",1100,194,"Only 194 listed."],
- ["Severing Axe of Magic",1,"redstone",297,90,""],
- ["Tigerseye",10,"murus",110,536,"5 on Murus, 3 on Redstone, 1 on Rum, 1 on Fatal. Hold one if Murus's recipes need it."]];
+ ["Pristine Leather",6,"leif",294,1747,"Scarce mat. About 17s 64c for the stack of 6."],
+ ["Frilled Lichen",3,"rum",3375,473,""],
+ ["Shadowgem",12,"murus",275,439,"Keep 1 for Fatal's Runed Silver Rod."],
+ ["Copper Chain Boots",1,"redstone",484,60,"Only 60 listed."],
+ ["Severing Axe of Magic",1,"redstone",298,87,""],
+ ["Pyrite",16,"murus",150,1036,""],
+ ["Coarse Blasting Powder",5,"murus",110,522,""]];
 const KEEP=[
- ["Copper Bar",173,"murus",100,"Blacksmithing skill-ups. 173 bars are worth about 1g 73s on the AH."],
- ["Light Leather",173,"leif",26,"Leatherworking. 66 on Leif, 61 on Corwyn, 27 on Fatal, 15 on Rum, 4 on Murus."],
- ["Linen Cloth",122,"rum",21,"Tailoring and First Aid. 64 on Rum, 20 on Fatal, 20 on Corwyn, 13 on Libertty, 5 on Murus."],
- ["Peacebloom & Silverleaf",82,"rum",null,"For alchemy once Rum trains Journeyman. 72 on Rum, 9 on Redstone, 1 on Corwyn."]];
+ ["Copper Bar",25,"murus",114,"Blacksmithing skill-ups. 25 bars are worth about 28s 50c on the AH."],
+ ["Light Leather",219,"leif",30,"Leatherworking. 98 on Leif, 64 on Corwyn, 35 on Fatal, 15 on Rum, 7 on Redstone."],
+ ["Linen Cloth",577,"corwyn",21,"Tailoring and First Aid. 275 on Corwyn, 101 on Redstone, 83 on Leif, 51 on Rum, 36 on Murus, 18 on Fatal, 13 on Libertty."],
+ ["Peacebloom & Silverleaf",155,"rum",null,"Alchemy is already 75/150. 91 on Rum, 61 on Redstone, 2 on Leif, 1 on Corwyn."]];
 const SKIP=[
- ["Pyrite",12,"murus",129,"1s 29c each, 3,491 listed."],
- ["Coarse Blasting Powder",4,"murus",69,"69c each, 1,429 listed."],
- ["Elixir of Minor Defense",28,"rum",5,"5c each, 2,138 listed."],
- ["Light Armor Kit",21,"leif",15,"15c each, 2,884 listed."],
- ["Rough Arrow",621,"libertty",1,"1c each, 92,252 listed."]];
+ ["Tigerseye",12,"murus",134,"1s 34c each, 1,540 listed."],
+ ["Elixir of Minor Defense",20,"murus",6,"6c each, 2,517 listed."],
+ ["Light Armor Kit",18,"redstone",15,"15c each, 2,125 listed."],
+ ["Rough Arrow",621,"libertty",1,"1c each, 61,882 listed."]];
 const who=id=>{const c=chars.find(x=>x.id===id);return `<span class="${c.k}">${c.short}</span>`};
-document.getElementById("mkSell").innerHTML=SELL.map(([n,q,w,p,l,why])=>`<li><b>${n} ×${q}</b><em>${fmt(p*q)}</em><span class="src">${who(w)} · ${fmt(p)} each · ${l.toLocaleString()} listed${why?`. ${why}`:""}</span></li>`).join("");
+function holdLine(name){
+  const bag=matsOnHand()[name];
+  if(!bag) return "";
+  return Object.entries(bag.who).map(([id,loc])=>{
+    const w=chars.find(x=>x.id===id);
+    const n=(loc.bags||0)+(loc.bank||0);
+    const label=w?`<span class="${w.k}">${w.short}</span>`:id;
+    return {n,html:`${n} on ${label}`};
+  }).sort((a,b)=>b.n-a.n).map(x=>x.html).join(", ");
+}
+document.getElementById("mkSell").innerHTML=SELL.map(([n,q,w,p,l,why])=>`<li><b>${n} ×${q}</b><em>${fmt(p*q)} stack</em><span class="src">${holdLine(n)||who(w)} · ${fmt(p)} each · ${l.toLocaleString()} listed${why?`. ${why}`:""}</span></li>`).join("");
 document.getElementById("mkKeep").innerHTML=KEEP.map(([n,q,w,p,why])=>`<li><b>${n} ×${q}</b><em>${p?fmt(p)+" ea":""}</em><span class="src">${who(w)} · ${why}</span></li>`).join("");
 document.getElementById("mkSkip").innerHTML=SKIP.map(([n,q,w,p,why])=>`<li><b>${n} ×${q}</b><em>${fmt(p)} ea</em><span class="src">${who(w)} · ${why}</span></li>`).join("");
 const GOLD=GENERATED.gold;
 document.getElementById("mkGold").innerHTML=GOLD.map(([id,c])=>`<li><span>${who(id)}</span><em>${fmt(c)}</em></li>`).join("");
 const PRICES=[
- ["Herbs & vials",[["Peacebloom",39,12320],["Silverleaf",19,5688],["Earthroot",42,5232],["Mageroyal",43,11461],["Bruiseweed",89,2973],["Briarthorn",90,3412],["Stranglekelp",152,2357],["Swiftthistle",275,2646],["Frilled Lichen",2450,686],["Empty Vial",6,3048],["Leaded Vial",48,1199]],"Frilled Lichen is the expensive herb at 24s 50c. Swiftthistle is 2s 75c. Starter herbs: Peacebloom 39c, Silverleaf 19c, Earthroot 42c."],
- ["Ore, bars & stone",[["Copper Ore",96,10800],["Copper Bar",100,11309],["Tin Ore",150,5789],["Tin Bar",189,3530],["Bronze Bar",175,14493],["Silver Ore",755,4313],["Silver Bar",499,1182],["Rough Stone",7,40944],["Coarse Stone",60,3076],["Pyrite",129,3491]],"Bronze Bars still cost less than Tin Bars. Buy Bronze outright for Murus's 320+ bar route."],
- ["Leather & thread",[["Ruined Leather Scraps",9,2051],["Light Leather",26,24235],["Light Hide",115,1693],["Medium Leather",83,8723],["Medium Hide",300,1809],["Pristine Leather",494,524],["Salt",55,2041],["Coarse Thread",13,768],["Fine Thread",105,1861]],"Leif's route to 100 uses about 245 Light Leather, roughly 63s 70c at these prices."],
- ["Cloth",[["Linen Cloth",21,17716],["Bolt of Linen",58,1036],["Wool Cloth",129,6801],["Bolt of Woolen Cloth",418,823]],"A Bolt of Linen Cloth sells for 16c more than 2 Linen. A Bolt of Woolen Cloth sells for 31c more than 3 Wool."],
- ["Enchanting",[["Strange Dust",98,4438],["Lesser Magic Essence",133,3700],["Small Glimmering Shard",417,125]],"Fatal's 20–79 step needs 59 Lesser Magic Essence, about 78s 47c if bought."],
- ["Potions & elixirs",[["Minor Healing Potion",5,956],["Elixir of Minor Defense",5,2138],["Lesser Healing Potion",25,2226],["Minor Mana Potion",14,714],["Elixir of Lion's Strength",40,841],["Elixir of Minor Agility",421,2439]],"Most of these sell for less than the herbs in them. Elixir of Minor Agility is the exception at 4s 21c."]];
+ ["Herbs & vials",[["Peacebloom",36,16473],["Silverleaf",11,5691],["Earthroot",34,8079],["Mageroyal",40,10512],["Bruiseweed",99,2109],["Briarthorn",102,8417],["Stranglekelp",150,6286],["Swiftthistle",470,6893],["Frilled Lichen",3375,473],["Empty Vial",7,13426],["Leaded Vial",39,4419]],"Frilled Lichen is the expensive herb at 33s 75c. Swiftthistle is 4s 70c. Starter herbs: Peacebloom 36c, Silverleaf 11c, Earthroot 34c."],
+ ["Ore, bars & stone",[["Copper Ore",111,7802],["Copper Bar",114,5635],["Tin Ore",198,4400],["Tin Bar",195,2658],["Bronze Bar",207,13414],["Silver Ore",708,1833],["Silver Bar",700,1271],["Rough Stone",5,14567],["Coarse Stone",94,5886],["Pyrite",150,1036]],"Buy Bronze Bars at 2s 7c. Smelting costs 3s 9c in copper and tin."],
+ ["Leather & thread",[["Ruined Leather Scraps",10,7755],["Light Leather",30,41068],["Light Hide",93,1062],["Medium Leather",100,3092],["Medium Hide",500,1236],["Pristine Leather",294,1747],["Salt",63,4250],["Coarse Thread",20,19958],["Fine Thread",100,6365]],"Light Leather for the belt step is already on the account at 30c each. Don't buy more for the route to 100."],
+ ["Cloth",[["Linen Cloth",21,33859],["Bolt of Linen",107,1932],["Wool Cloth",110,29784],["Bolt of Woolen Cloth",400,2572]],"A Bolt of Linen Cloth sells for 65c more than 2 Linen. A Bolt of Woolen Cloth sells for 70c more than 3 Wool."],
+ ["Enchanting",[["Strange Dust",117,11323],["Lesser Magic Essence",166,7177],["Small Glimmering Shard",424,1433]],"Fatal is past the 20–79 step. Lesser Magic Essence for the rest of the route is already in the bank, at 1s 66c each if you ever need more."],
+ ["Potions & elixirs",[["Minor Healing Potion",5,2380],["Elixir of Minor Defense",6,2517],["Lesser Healing Potion",25,820],["Minor Mana Potion",11,1347],["Elixir of Lion's Strength",102,1672],["Elixir of Minor Agility",600,1975]],"Most of these sell for less than the herbs in them. Elixir of Minor Agility is the exception at 6s."]];
 const MINE=new Set(Object.values(INV).flat().map(r=>r[0]));
 document.getElementById("mkPrices").innerHTML=PRICES.map(([g,list,tip])=>`<div class="sheet ptab"><table><thead><tr><th>${g}</th><th class="r">Lowest</th><th class="r">Listed</th></tr></thead><tbody>${list.map(([n,p,a])=>`<tr class="${MINE.has(n)?"mine":""}"><td>${n}</td><td class="r">${fmt(p)}</td><td class="r mut">${a.toLocaleString()}</td></tr>`).join("")}</tbody></table><p class="ptip">${tip}</p></div>`).join("");
 let invTab=store["inv-tab"]||"leif";
@@ -1585,7 +1889,7 @@ const legacyN=()=>all.filter(isOn).length;
 const crafters=()=>chars.filter(c=>craftIdx(c)>=0);
 const daysTo=d=>Math.max(0,Math.ceil((d-new Date())/864e5));
 const current=()=>scanned().sort((a,b)=>SCAN[b.id][7]-SCAN[a.id][7])[0];
-const SHORT={roster:"Select",totals:"Totals",next:"Journeys",flights:"Flights",gold:"Gold & mail",market:"Auction House",bags:"Bags",addons:"Addons",legacy:"Legacy"};
+const SHORT={roster:"Select",totals:"Totals",next:"Journeys",flights:"Flights",dungeons:"Dungeons",gold:"Gold & mail",market:"Auction House",bags:"Bags",addons:"Addons",legacy:"Legacy"};
 const sections=[...document.querySelectorAll("main section[data-home]")].map(s=>[s.id,s.querySelector("h2").textContent,SHORT[s.id]||s.querySelector("h2").textContent]);
 let secOn=sections[0][0];
 
@@ -1635,7 +1939,7 @@ const POP={
  crafts:()=>`<p class="tt-h">Crafting <small>toward 150</small></p>`+
   crafters().map(c=>{const i=craftIdx(c),s=skillOf(c,i),p=c.p[i];
    return line(`${nm(c)} <span class="tt-dim">${p[0]}</span>`,p[2]&&!s?`<span class="tt-dim">not learned</span>`:`${s}/150`)+bar(pctw(s,150),s>=150?"ok":"")}).join("")+
-  `<p class="tt-note">Rum's Alchemy is capped at 75 until he trains Journeyman.</p>${link("crafting","Leveling routes")}`,
+  `<p class="tt-note">Each route starts at the current skill and subtracts mats already in bags and banks.</p>${document.body.dataset.view==="char"&&charId?link(`c/${charId}/route`,"Leveling routes"):link("next","Leveling routes")}`,
  alts:()=>`<p class="tt-h">Alts <small>${chars.length} characters</small></p>`+
   [...chars].sort((a,b)=>lvlOf(b)-lvlOf(a)).map(c=>{const s=SCAN[c.id];
    return line(`${nm(c)} <span class="tt-dim">${lvlOf(c)} ${c.cls}</span>`,s?`<span class="tt-dim">${playedShort(GENERATED.chars?.[c.id]?.played)}</span>`:`<span class="tt-dim">not scanned</span>`)}).join("")+
@@ -1676,7 +1980,7 @@ function renderRoute(c){
   const nodes=(flight?.nodes||[]).filter(n=>have.has(n[0]));
   const missing=(flight?.nodes||[]).filter(n=>!have.has(n[0])).slice(0,6);
   const fpHtml=flight?`<div class="route-flights"><p class="hint"><b>${nodes.length}</b> flight path${nodes.length===1?"":"s"} unlocked.${missing.length?` Still missing ${missing.map(n=>esc(n[1].split(",")[0])).join(", ")}${flight.nodes.length-nodes.length>6?"…":""}.`:""}</p></div>`:"";
-  body.innerHTML=`<div class="route-top"><p>${left?`${left} levels to 25.`:"Level 25 is done."} ${esc(c.zone||"No zone scanned")}.</p><a href="${T}${c.rl[5]}/" target="_blank" rel="noopener">Leveling guide ↗</a></div>${fpHtml}<ol class="tsteps route">${steps.map(([title,text],i)=>`<li class="${i===0?"now":""}"><span class="n">${i+1}</span><span><b>${esc(title)}</b><span class="src">${esc(text)}</span></span></li>`).join("")}</ol>`;
+  body.innerHTML=`<div class="route-top"><p>${left?`${left} levels to 25.`:"Level 25 is done."} ${esc(c.zone||"No zone scanned")}.</p><a href="${T}${c.rl[5]}/" target="_blank" rel="noopener">Leveling guide ↗</a></div><ol class="tsteps route">${steps.map(([title,text],i)=>`<li class="${i===0?"now":""}"><span class="n">${i+1}</span><span><b>${esc(title)}</b><span class="src">${esc(text)}</span></span></li>`).join("")}</ol>${fpHtml}`;
 }
 function renderBuild(c){
   const b=BUILDS[c.id]||{};
@@ -1860,6 +2164,8 @@ function showChar(id,pivot){
   store["q-tab"]=id;store["g-tab"]=id;store["r-tab"]=id;save();
   qRender();gRender();rRender();renderBuild(c);renderRoute(c);
   document.getElementById("tpMenu").textContent=c.short;
+  const back=document.getElementById("charBack");
+  if(back) back.textContent=store["char-from"]==="next"?"Journeys":"Realm select";
   if(!same) document.getElementById("charShell").scrollIntoView({block:"start"});
 }
 function route(){
@@ -1867,19 +2173,23 @@ function route(){
   if(m&&chars.some(c=>c.id===m[1])) showChar(m[1],m[2]||store["char-pivot"]||"sheet");
   else showHome(location.hash.replace("#",""));
 }
-document.getElementById("charBack").onclick=()=>{location.hash="roster"};
-document.getElementById("rows").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/sheet`});
+function openChar(id,pivot,from){store["char-from"]=from;save();location.hash=`c/${id}/${pivot}`}
+document.getElementById("charBack").onclick=()=>{location.hash=store["char-from"]==="next"?"next":"roster"};
+document.getElementById("rows").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openChar(b.dataset.open,"route","roster")});
 document.getElementById("stand").addEventListener("click",e=>{
   const enter=e.target.closest("[data-open]");
-  if(enter){location.hash=`c/${enter.dataset.open}/sheet`;return}
+  if(enter){openChar(enter.dataset.open,"route","roster");return}
   const row=e.target.closest("[data-login]");
   if(!row) return;
   loginId=row.dataset.login;store["login-id"]=loginId;save();standRender();
 });
-document.getElementById("loginPreview").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/sheet`});
-document.getElementById("stand").addEventListener("dblclick",e=>{const row=e.target.closest("[data-login]");if(row)location.hash=`c/${row.dataset.login}/sheet`});
-document.getElementById("nextUp").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/route`});
+document.getElementById("loginPreview").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openChar(b.dataset.open,"route","roster")});
+document.getElementById("stand").addEventListener("dblclick",e=>{const row=e.target.closest("[data-login]");if(row)openChar(row.dataset.login,"route","roster")});
+document.getElementById("nextUp").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openChar(b.dataset.open,"route","next")});
 document.getElementById("fpTable").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/sheet`});
+for(const id of ["dgTable","dgQuests"]) document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash=`c/${b.dataset.open}/sheet`});
+document.getElementById("dgDone")?.addEventListener("change",e=>{store["dg-done"]=e.target.checked;save();dungeonsRender()});
+document.getElementById("dgHorde")?.addEventListener("change",e=>{store["dg-horde"]=e.target.checked;save();dungeonsRender()});
 addEventListener("hashchange",route);
 function paintGold(){
   const host=document.getElementById("goldRules");
@@ -1888,7 +2198,7 @@ function paintGold(){
   const esc=s=>String(s).replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
   host.innerHTML=`<div class="card"><h3>Rules</h3><ol>${(g.rules||[]).map(([t,d])=>`<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("")}</ol></div><div class="card"><h3>Costs ahead</h3><ul class="costs">${(g.costs||[]).map(([t,v])=>`<li><span>${esc(t)}</span><em>${esc(v)}</em></li>`).join("")}</ul><h3 style="border-top:1px solid var(--line)">Dates</h3><ul class="costs">${(g.dates||[]).map(([t,v])=>`<li><span>${esc(t)}</span><em>${esc(v)}</em></li>`).join("")}</ul></div>`;
 }
-function refresh(){bars();nextUp();legacy();plRender();tpUpdate();standRender();flightsRender();totalsRender();paintGold();paintPlayed();if(charId)showChar(charId,charPivot)}
+function refresh(){bars();nextUp();legacy();plRender();tpUpdate();standRender();flightsRender();dungeonsRender();totalsRender();paintGold();paintPlayed();if(charId)showChar(charId,charPivot)}
 refresh();
 const savedPreset=presetOn();
 if(savedPreset){

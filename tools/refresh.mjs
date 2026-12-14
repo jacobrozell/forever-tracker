@@ -20,7 +20,7 @@ const ROSTER = [
   ["fatal", "Fatal Segfault", ["Skinning", "Enchanting"]],
   ["libertty", "Libertty Bibertty", ["Mining", "Engineering"]],
   ["corwyn", "Corwyn Shadowalker", ["Mining", "Tailoring"]],
-  ["redstone", "Redstone Creditunion", ["Herbalism", null]],
+  ["redstone", "Redstone Creditunion", ["Herbalism", "Skinning"]],
   ["warrior", "Keg Kenobi", ["Mining", "Skinning"]],
   ["rogue", "Sneaky Gnomes", ["Herbalism", "Skinning"]],
 ];
@@ -547,7 +547,7 @@ function marketLists(book, inv) {
   const herbQty = [...herbOwners.values()].reduce((a, n) => a + n, 0);
   if (herbQty) {
     const owner = [...herbOwners.entries()].sort((a, b) => b[1] - a[1])[0][0];
-    keep.push(["Peacebloom & Silverleaf", herbQty, owner, null, `For alchemy once Rum trains Journeyman. ${spread(herbOwners)}.`]);
+    keep.push(["Peacebloom & Silverleaf", herbQty, owner, null, `Alchemy is already 75/150. ${spread(herbOwners)}.`]);
   }
   const skipRows = [
     ["Elixir of Minor Defense", "rum"],
@@ -577,15 +577,17 @@ function priceTips(book) {
     tips["Cloth"] = `A Bolt of Linen Cloth sells for ${side(linenDelta, "2 Linen")}. A Bolt of Woolen Cloth sells for ${side(woolDelta, "3 Wool")}.`;
   }
   const light = p("Light Leather");
-  if (light != null) tips["Leather & thread"] = `Leif's route to 100 uses about 245 Light Leather, roughly ${money(245 * light)} at these prices.`;
+  if (light != null) tips["Leather & thread"] = `Light Leather for the belt step is already on the account at ${money(light)} each. Don't buy more for the route to 100.`;
   const essence = p("Lesser Magic Essence");
-  if (essence != null) tips["Enchanting"] = `Fatal's 20–79 step needs 59 Lesser Magic Essence, about ${money(59 * essence)} if bought.`;
+  if (essence != null) tips["Enchanting"] = `Fatal is past the 20–79 step. Lesser Magic Essence for the rest of the route is already in the bank, at ${money(essence)} each if you ever need more.`;
+  const copper = p("Copper Bar");
   const bronze = p("Bronze Bar");
   const tin = p("Tin Bar");
-  if (bronze != null && tin != null) {
-    tips["Ore, bars & stone"] = bronze < tin
-      ? "Bronze Bars still cost less than Tin Bars. Buy Bronze outright for Murus's 320+ bar route."
-      : "Tin Bars cost less than Bronze Bars, so smelting no longer saves money.";
+  if (bronze != null && tin != null && copper != null) {
+    const smelt = copper + tin;
+    tips["Ore, bars & stone"] = bronze < smelt
+      ? `Buy Bronze Bars at ${money(bronze)}. Smelting costs ${money(smelt)} in copper and tin.`
+      : `Smelt Bronze. A bar is ${money(bronze)}, and copper plus tin is ${money(smelt)}.`;
   }
   const herbNames = ["Peacebloom", "Silverleaf", "Earthroot", "Mageroyal", "Bruiseweed", "Briarthorn", "Stranglekelp", "Swiftthistle", "Frilled Lichen"];
   const herbs = herbNames.map(n => [n, p(n)]).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
@@ -868,6 +870,243 @@ function buildLog(dir, knownNames) {
     byChar[id] = [...groups.entries()];
   }
   return byChar;
+}
+
+const EARLY_DUNGEONS = [
+  { key: "thanes", name: "The Hall of Thanes", lvl: 15, zones: [16919] },
+  { key: "wc", name: "Wailing Caverns", lvl: 17, zones: [718] },
+  { key: "dm", name: "The Deadmines", lvl: 18, zones: [1581, 10029] },
+  { key: "sfk", name: "Shadowfang Keep", lvl: 22, zones: [209, 10014, 10015, 10016, 10017, 10018, 10019] },
+  { key: "bfd", name: "Blackfathom Deeps", lvl: 24, zones: [719, 10020, 10021] },
+  { key: "stocks", name: "The Stockade", lvl: 24, zones: [717] },
+  { key: "wet", name: "Excavation Site: Wetlands", lvl: 26, zones: [16732, 16877, 16878, 16879, 16880] },
+  { key: "gnomer", name: "Gnomeregan", lvl: 28, zones: [721, 133, 10030, 10031, 10032] },
+  { key: "rfk", name: "Razorfen Kraul", lvl: 29, zones: [491, 1717] },
+  { key: "sm", name: "Scarlet Monastery", lvl: 34, zones: [796, 10008, 10009, 10010, 6109, 6386] },
+  { key: "alcaz", name: "Alcaz Prison", lvl: 48, zones: [16620] },
+];
+const DUNGEON_CLEAR = {
+  thanes: /durgen dirgehammer/i,
+  wc: /leaders of the fang|glowing shard/i,
+  dm: /edwin vancleef/i,
+  sfk: /arugal must die/i,
+  bfd: /twilight falls/i,
+  stocks: /stockade riots/i,
+  wet: /lost relic carry|elder knowledge/i,
+  gnomer: /grand betrayal/i,
+  rfk: /crone of the kraul/i,
+  sm: /in the name of the light/i,
+  alcaz: /the secret prison|honor of the kor'kron/i,
+};
+const DUNGEON_NAME = [
+  [/durgen dirgehammer|hall of thanes|faldrim anvilmar|dwarven heirloom/i, "thanes"],
+  [/leaders of the fang|glowing shard|serpentbloom|deviate hide/i, "wc"],
+  [/vancleef|defias brotherhood|gnoam spreckle|underground assault|miners' union card|red silk bandana|destruction in deadmines/i, "dm"],
+  [/arugal must die|book of ur|arugal's folly|soran'ruk/i, "sfk"],
+  [/twilight falls|blackfathom|kelris|thaelrid|aku'?mai|researching the corruption|knowledge in the deeps/i, "bfd"],
+  [/stockade riots|bazil thredd|targorr the dread|what comes around/i, "stocks"],
+  [/highland hides|fallen in the fen|heartwoven|horrors in the highland|lost in the thicket|lost relic carry|prehistoric prism|seeking caitlin|songblade search|changing tastes|dragonmaw rumors|earthen echo|elder knowledge|open the maw|relic guardian/i, "wet"],
+  [/grand betrayal|mekgineer thermaplugg|gyrodrillmatic|essential artificials|grime-encrusted|save techbot/i, "gnomer"],
+  [/crone of the kraul|charlga|willix the importer/i, "rfk"],
+  [/in the name of the light|into the scarlet monastery|compendium of the fallen|hearts of zeal|mythology of the titans|rituals of power/i, "sm"],
+  [/secret prison|bit of wet work|dragon's journal|somber news|state secrets|man in the iron chains|more valuable than gold|little payback|bad news for folkar|blood red bandanas|no orc left behind|honor of the kor'kron|thrall needs to know|alcaz prison/i, "alcaz"],
+];
+const DUNGEON_HEADER = new Map(EARLY_DUNGEONS.map(d => [d.name.toLowerCase(), d.key]));
+const ALLIANCE_RACE_BITS = [1, 4, 8, 64, 4294967296];
+
+function allianceQuest(races) {
+  if (!races) return true;
+  return ALLIANCE_RACE_BITS.some(bit => Math.floor(races / bit) % 2 === 1);
+}
+
+function idList(value) {
+  const out = [];
+  const walk = (v) => {
+    if (typeof v === "number" && Number.isInteger(v) && v > 0) out.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+  };
+  walk(value);
+  return [...new Set(out)];
+}
+
+function flatText(value) {
+  const parts = [];
+  const walk = (v) => {
+    if (typeof v === "string") parts.push(v);
+    else if (Buffer.isBuffer(v)) parts.push(v.toString("utf8"));
+    else if (Array.isArray(v)) v.forEach(walk);
+  };
+  walk(value);
+  return parts.join(" ").replace(/\|c[0-9a-fA-F]{8}|\|r/g, "").replace(/\s+/g, " ").trim();
+}
+
+function buildDungeons(savedDir) {
+  const empty = { dungeons: [], done: {}, log: {} };
+  const root = foreverRoot(savedDir);
+  const parents = loadParents(root);
+  const zoneKey = new Map();
+  for (const dungeon of EARLY_DUNGEONS) for (const zone of dungeon.zones) zoneKey.set(zone, dungeon.key);
+  const byKey = new Map(EARLY_DUNGEONS.map(d => [d.key, []]));
+  const seen = new Map(EARLY_DUNGEONS.map(d => [d.key, new Set()]));
+  const catalog = new Map();
+
+  const assign = (key, quest) => {
+    if (!key || !byKey.has(key) || seen.get(key).has(quest.id)) return;
+    seen.get(key).add(quest.id);
+    const clear = DUNGEON_CLEAR[key].test(`${quest.name} ${quest.blurb || ""}`) ? 1 : 0;
+    byKey.get(key).push([quest.id, quest.name, quest.level || 0, quest.req || 1, quest.classes || 0, clear, quest.preAny, quest.preAll, quest.ex, quest.blurb || "", [], quest.alliance === false ? 0 : 1]);
+  };
+
+  const toc = path.join(root, "Interface", "AddOns", "QuestieDB", "QuestieDB_Forever.toc");
+  if (fs.existsSync(toc)) {
+    const text = fs.readFileSync(toc, "utf8");
+    const re = /^## X-Quest-(\d+)-S: (\S+)/gm;
+    let match;
+    while ((match = re.exec(text))) {
+      let row;
+      try { row = cbor(Buffer.from(match[2], "base64")); } catch { continue; }
+      if (!row || typeof row !== "object") continue;
+      const name = asText(row[1]);
+      if (!name) continue;
+      const races = typeof row[6] === "number" ? row[6] : 0;
+      const alliance = allianceQuest(races);
+      const zone = typeof row[17] === "number" ? row[17] : 0;
+      const level = typeof row[5] === "number" && row[5] > 0 ? row[5] : 0;
+      const quest = {
+        id: Number(match[1]),
+        name,
+        level,
+        req: typeof row[4] === "number" && row[4] > 0 ? row[4] : 1,
+        classes: typeof row[7] === "number" ? row[7] : 0,
+        preAny: idList(row[13]),
+        preAll: idList(row[12]),
+        ex: idList(row[16]),
+        blurb: flatText(row[8]).slice(0, 160),
+        alliance,
+        next: idList(row[22]),
+        breadcrumbs: idList(row[28]),
+        breadcrumb: (typeof row[27] === "number" && row[27] > 0) || /^speak with /i.test(flatText(row[8])),
+      };
+      catalog.set(quest.id, quest);
+      let key = null;
+      const walked = new Set();
+      let area = zone;
+      while (area > 0 && !walked.has(area)) {
+        if (zoneKey.has(area)) { key = zoneKey.get(area); break; }
+        walked.add(area);
+        area = parents.get(area) || 0;
+      }
+      if (key === "gnomer" && zone === 133 && level < 18 && !DUNGEON_NAME.some(([pattern, nameKey]) => nameKey === "gnomer" && pattern.test(name))) key = null;
+      if (!key) {
+        const hit = DUNGEON_NAME.find(([pattern]) => pattern.test(`${name} ${quest.blurb}`));
+        if (hit) key = hit[1];
+      }
+      if (!alliance && !DUNGEON_NAME.some(([pattern]) => pattern.test(`${name} ${quest.blurb}`))) continue;
+      assign(key, quest);
+    }
+  }
+
+  const done = {};
+  const log = {};
+  try {
+    const parsed = parseLuaFile(path.join(savedDir, "Questie.lua"));
+    const chars = parsed.QuestieConfig?.char || {};
+    for (const [id, name] of ROSTER) {
+      const complete = chars[name]?.complete;
+      if (!complete) { done[id] = []; continue; }
+      done[id] = Object.keys(complete).map(Number).filter(n => Number.isInteger(n) && complete[n] === true);
+    }
+  } catch { /* Questie save missing */ }
+
+  try {
+    const slots = charSlots(savedDir);
+    const parsed = load(savedDir, "DataStore_Quests.lua");
+    const rows = nums(parsed.DataStore_Quests_Characters);
+    for (const [id, name] of ROSTER) {
+      const index = slots.get(name);
+      const row = index == null ? null : rows[index];
+      const ids = [];
+      if (row?.Quests) {
+        const headers = nums(row.QuestHeaders);
+        nums(row.Quests).forEach(value => {
+          if (value == null) return;
+          const questID = bits(value, 6, 18);
+          const header = headers[bits(value, 1, 5) - 1] || "";
+          ids.push(questID);
+          const key = DUNGEON_HEADER.get(String(header).toLowerCase());
+          const quest = catalog.get(questID);
+          if (key && quest) assign(key, quest);
+        });
+      }
+      log[id] = ids;
+    }
+  } catch { /* quest log missing */ }
+
+  if (fs.existsSync(toc)) {
+    const text = fs.readFileSync(toc, "utf8");
+    const re8 = /^## X-Quest-(\d+)-8: (\S+)/gm;
+    const owned = new Map();
+    for (const [key, ids] of seen) for (const id of ids) owned.set(id, key);
+    let match;
+    while ((match = re8.exec(text))) {
+      const id = Number(match[1]);
+      const key = owned.get(id);
+      if (!key) continue;
+      let row;
+      try { row = cbor(Buffer.from(match[2], "base64")); } catch { continue; }
+      const blurb = questBlurb(row);
+      const quests = byKey.get(key);
+      const item = quests.find(q => q[0] === id);
+      if (!item) continue;
+      if (blurb) item[9] = blurb;
+      if (DUNGEON_CLEAR[key].test(`${item[1]} ${blurb}`)) item[5] = 1;
+    }
+  }
+
+  const prevOf = new Map();
+  for (const quest of catalog.values()) {
+    for (const nextId of quest.next) {
+      if (!prevOf.has(nextId)) prevOf.set(nextId, []);
+      prevOf.get(nextId).push(quest);
+    }
+  }
+  for (const quests of byKey.values()) {
+    for (const item of quests) {
+      if ((item[6] && item[6].length) || (item[7] && item[7].length)) continue;
+      const child = catalog.get(item[0]);
+      const crumbs = new Set(child?.breadcrumbs || []);
+      let prevQuest = (prevOf.get(item[0]) || []).find(prev => {
+        if (!prev || prev.id === item[0]) return false;
+        if (item[11] === 1 && prev.alliance === false) return false;
+        if (prev.breadcrumb || crumbs.has(prev.id)) return false;
+        return true;
+      });
+      // The baked record leaves Grime-Encrusted Ring with no next step. Questie's Alliance correction points it at Return of the Ring.
+      if (!prevQuest && item[0] === 2947) prevQuest = catalog.get(2945);
+      if (!prevQuest) continue;
+      item[7] = [prevQuest.id];
+    }
+  }
+
+  const dungeons = EARLY_DUNGEONS.map(dungeon => ({
+    key: dungeon.key,
+    name: dungeon.name,
+    lvl: dungeon.lvl,
+    quests: collapseQuests(byKey.get(dungeon.key)),
+  }));
+  return { dungeons, done, log };
+}
+
+function collapseQuests(quests) {
+  const groups = new Map();
+  for (const quest of quests) {
+    const key = `${quest[1]}\n${quest[9]}\n${quest[11]}\n${quest[4]}`;
+    const prev = groups.get(key);
+    if (!prev) { groups.set(key, quest); continue; }
+    prev[10] = [...(prev[10] || []), quest[0]];
+    if (quest[5]) prev[5] = 1;
+  }
+  return [...groups.values()].sort((a, b) => a[2] - b[2] || a[1].localeCompare(b[1]));
 }
 
 function buildGear(dir) {
@@ -1167,6 +1406,7 @@ function build(dir, priceBook) {
     prices: Object.fromEntries([...priceBook.entries()].filter(([, v]) => v.price != null).map(([n, v]) => [n, [v.price, v.listed]])),
     quests: buildQuests(dir),
     log: buildLog(dir, idToName),
+    dungeons: buildDungeons(dir),
     gear: buildGear(dir),
     rep: buildRep(dir),
     flights: buildFlights(dir),

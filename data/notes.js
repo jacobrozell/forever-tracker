@@ -205,76 +205,100 @@ const NOTES = {
   "routes": {
     "leif": [
       [
-        "Auberdine",
-        "You're 17 in Auberdine. Buzzbox 525, Deep Ocean, Vast Sea, Fruit of the Sea, Onu, The Blackwood Corrupted, and A Lost Master are in the log."
+        "Sentinel Hill",
+        "You're 22 at Sentinel Hill. Leatherworking is 99 and Skinning is 132. Hall of Thanes is turned in. The Defias Brotherhood is in the log: kill Edwin VanCleef. The charred note is in the log too."
       ],
       [
-        "Druid and Ashenvale",
-        "Curing the Sick is open. Trek to Ashenvale is ready when you want Raene Wolfrunner."
+        "Deadmines",
+        "Red Silk Bandanas, Collecting Memories, Destruction in Deadmines, Oh Brother..., and Underground Assault are in the log with VanCleef. Researching the Corruption is the Blackfathom quest."
       ],
       [
-        "Don't ride back",
-        "Data Hoarders, Find Bingles, Humble Beginnings, Stormpike's Delivery, Collecting Memories, Journey to Sentinel Hill, and Fight for Warsong Gulch can wait."
+        "Darkshore",
+        "Grove of the Ancients, Onu, The Tower of Althalaxx, WANTED: Murkdeep!, A Lost Master, and The Absent Minded Prospector are still in the log."
       ],
       [
-        "Skinning",
-        "Skinning is 116. Keep skinning on the road to Ashenvale for medium leather."
+        "Redridge",
+        "Murloc Poachers, Selling Fish, Solomon's Law, the Blackrock quests, Assessing the Threat, Show of Force, Redridge Goulash, Underbelly Scales, A Baying of Gnolls, The Everstill Bridge, and Messenger to Westfall are in the log. You have 1 Murloc Fin. Leave Murus's fins with him."
+      ],
+      [
+        "Mail to Rum",
+        "The 3 Stringy Vulture Meat are in the bank. Mail them to Rum for Westfall Stew. Keep the leather here."
+      ],
+      [
+        "Parked",
+        "Find Bingles, Stormpike's Delivery, and Unrequited Love can wait. Ashenvale still has Journey to Stonetalon Peak, Raene's Cleansing, The Zoram Strand, Bathran's Hair, On Guard in Stonetalon, and Culling the Threat."
       ]
     ],
     "murus": [
       [
-        "Stormwind stop",
-        "You're 18 in the Trade District. Finish city turn-ins, then head back out."
+        "Lakeshire",
+        "You're 25 at the Lakeshire Inn. Blacksmithing is 105 and Mining is 130. Turn in Murloc Poachers. You have 14 Murloc Fins and it wants 8."
       ],
       [
-        "Craft quests",
-        "Supplying the Front and Gearing Redridge are still open. Copper axes, belts, and the Redridge order are skill-ups and turn-ins."
+        "Redridge",
+        "Selling Fish is 6 of 10 Spotted Sunfish. Keep them and fish 4 more. Solomon's Law, Blackrock Blockade, Howling in the Hills, and the three wanted quests are still open."
       ],
       [
-        "Redridge and Westfall",
-        "The Lost Tools, Assessing the Threat, Show of Force, The Defias Brotherhood, and ... and that note you found are in the log."
+        "Mail out",
+        "Send Rum 3 Murloc Eyes and all 3 Goretusk Livers. Send Fatal the Tough Condor Meat, then farm 4 more condor and 5 Great Goretusk Snouts while you're here. Do not mail the fins or the sunfish."
       ],
       [
-        "Duskwood is early",
-        "Deliveries to Sven, The Night Watch, and the cooking pickups are already grabbed. Take them when you're in the zone."
+        "Dungeons",
+        "VanCleef and Hall of Thanes are turned in. Destruction in Deadmines, What Comes Around..., and Knowledge in the Deeps are still open."
       ],
       [
-        "Leftovers",
-        "Dun Morogh and Hall of Thanes quests stay in the log. Only grab them if you pass through."
+        "Wetlands",
+        "The Greenwarden, Alchemical Hazards, Claws from the Deep, Spoils of War, Young Crocolisk Skins, Digging Through the Ooze, and In Search of the Excavation Team are in the log when you head north."
       ]
     ],
     "rum": [
       [
         "Sentinel Hill",
-        "You're 14 in Westfall. The People's Militia, Patrolling Westfall, Westfall Stew, Goretusk Liver Pie, Murloc Gills, Red Leather Bandanas, and The Defias Brotherhood are in the log."
+        "You're 14 at Sentinel Hill. Herbalism is 83 and Alchemy is 75/150. Journeyman is already trained. Old Ironforge Incursion is still in the log."
       ],
       [
-        "Herbs",
-        "Herbalism is 81 and Alchemy is 75. Keep picking on the Westfall circuit for the brew to 150."
+        "Westfall mail",
+        "You have the cook quests and none of the food. Leif sends 3 Stringy Vulture Meat. Redstone sends 3 Goretusk Snouts and 3 Okra. Murus sends 3 Murloc Eyes. Murus and Fatal send every Goretusk Liver (7). You still need 1 liver, 6 Handfuls of Oats, the bandanas, the paws, and the gills."
       ],
       [
-        "Class",
-        "Call of Fire is still open. Dun Morogh leftovers stay parked until you pass through."
+        "Dry Times",
+        "Bottle of Moonshine and Skin of Sweet Rum are already in your bags. Leif has the only Keg of Thunderbrew. Mail it here if it isn't soulbound. Buy the Cask of Merlot in Stormwind. Fatal already has Dry Times in his log, so this set stays with you."
+      ],
+      [
+        "Carry these",
+        "Crate of Horseshoes goes to Verner in Redridge. The General's Response goes to Magistrate Solomon. The Well Water Sample Kit stays with you for the Jansen and Molsen wells."
+      ],
+      [
+        "Westfall kills",
+        "The People's Militia, Patrolling Westfall, Red Leather Bandanas, The Killing Fields, The Forgotten Heirloom, Murloc Gills, Testing the Wells, and The Defias Brotherhood are in the log."
       ]
     ],
     "fatal": [
       [
         "Stormwind",
-        "You're 15 in the Trade District. Enchanting is 52 and Skinning is 106."
+        "You're 20 in the Trade District. Enchanting is 100 and Skinning is 116. Verner's Note turns in to Smith Argus in Goldshire before you leave the city."
       ],
       [
-        "Westfall",
-        "The People's Militia, Patrolling Westfall, Red Leather Bandanas, The State of the Mines, The Defias Brotherhood, and ... and that note you found are in the log."
+        "Redridge Goulash",
+        "You have 11 Crisp Spider Meat, so that part is done. Murus mails his condor meat and can farm the rest while he's in Lakeshire: 4 more Tough Condor Meat and 5 Great Goretusk Snouts. Those snouts are not Goretusk Snouts."
       ],
       [
-        "Disenchant",
-        "Mail him spare greens. Dun Morogh leftovers wait until you're there."
+        "Dry Times",
+        "Rum already holds the moonshine and the sweet rum, so buy your own set. Stoutmantle's Response turns in to Solomon in Lakeshire. Send your 4 Goretusk Livers to Rum."
+      ],
+      [
+        "Dungeons",
+        "Hall of Thanes and VanCleef are turned in. The Stockade Riots and Gyrodrillmatic Excavationators are open."
+      ],
+      [
+        "Redridge still open",
+        "Messenger to Westfall, The Lost Tools, Assessing the Threat, Show of Force, The Price of Shoes, Selling Fish, Solomon's Law, and An Unwelcome Guest are in the log."
       ]
     ],
     "libertty": [
       [
         "Goldshire",
-        "You're 6 at the Lion's Pride Inn. Book Return, Bottles and Baubles, Gold Dust Exchange, and Kobold Candles are in the log."
+        "You're 6 at the Lion's Pride Inn. Book Return, Bottles and Baubles, Gold Dust Exchange, Kobold Candles, Slimy Menace, and The Fargodeep Mine are in the log."
       ],
       [
         "Bags",
@@ -287,34 +311,34 @@ const NOTES = {
     ],
     "corwyn": [
       [
-        "Thelsamar",
-        "You're 14 at the Stoutlager Inn. Rat Catching, Thelsamar Blood Sausages, In Defense of the King's Lands, Mountaineer Stormpike's Task, Ironband's Excavation, and Find Bingles are in the log."
+        "Sentinel Hill",
+        "You're 16 at Sentinel Hill. Skinning is 100. Tailoring still isn't trained, and 275 Linen Cloth is in the bank."
       ],
       [
-        "Tailoring",
-        "Tailoring is capped at 75. Train Journeyman Tailoring before the cloth piles up."
+        "Hall of Thanes",
+        "An Ancient Grudge, Important Heirlooms, and Old Ironforge Incursion are done. The Restless Dead is still in the log."
       ],
       [
-        "Elwynn leftovers",
-        "Gold Dust Exchange, Kobold Candles, Collecting Kelp, Good Steel, Rough Wolf Pelts, and Report to Gryan Stoutmantle are still open. Grab them only if you pass through."
+        "Mail out",
+        "Light leather, ruined scraps, and the 2 Medium Leather go to Leif. The 3 Copper Ore goes to Murus. Hold the linen until Tailoring is trained."
       ],
       [
-        "Skinning for now",
-        "Skinning is 97 in the gathering slot. Drop it for Mining when the bags and gold allow."
+        "Loch Modan",
+        "Return to Brock, Snowbound, Rat Catching, Thelsamar Blood Sausages, Find Bingles, In Defense of the King's Lands, Mountaineer Stormpike's Task, and Ironband's Excavation are in the log."
+      ],
+      [
+        "Parked",
+        "The Elwynn leftovers can wait. Shipping Label turns in at the Redridge trade hub when you pass through."
       ]
     ],
     "redstone": [
       [
-        "Stay the bank",
-        "Level 1 in the Trade District with four Red Linen Bags. Mail and portals are the job."
+        "Lion's Pride",
+        "You're 8 at the Lion's Pride Inn. Bottles and Baubles, Collecting Kelp, Rare Books, Shipment to Stormwind, Slimy Menace, Rough Wolf Pelts, Princess Must Die!, Further Concerns, and The Jasperlode Mine are in the log."
       ],
       [
-        "The level 25 point",
-        "Only when a main doesn't need you. Start in Northshire. Nothing is in the log yet."
-      ],
-      [
-        "Herbalism",
-        "Optional, and not trained. Don't spend the gold on it until the crafters are moving."
+        "Mail the bank",
+        "Send Rum 3 Goretusk Snouts, 3 Okra, the Peacebloom, and the Silverleaf. Send Leif the light leather and ruined scraps. Send Murus the Copper Ore. Keep Libertty's engineering parts for later."
       ]
     ],
     "warrior": [
@@ -420,14 +444,14 @@ const NOTES = {
           85,
           100,
           "Fine Leather Belt",
-          20,
+          25,
           [
             [
-              120,
+              150,
               "Light Leather"
             ],
             [
-              40,
+              50,
               "Coarse Thread"
             ]
           ]
@@ -776,7 +800,9 @@ const NOTES = {
         ]
       ],
       "mid": [
-        "Rough Grinding Stone"
+        "Rough Grinding Stone",
+        "Coarse Grinding Stone",
+        "Bronze Bar"
       ],
       "tips": [
         "Ore-hungry. Murus mines, and Corwyn, Libertty and Keg Kenobi send ore.",
@@ -1431,7 +1457,7 @@ const NOTES = {
         "Make extra Rough Blasting Powder and Copper Bolts early. The bomb step eats 58 powder and 29 bolts.",
         "Libertty mines his own ore. He'll share copper and tin with Murus, so plan who gets what.",
         "Moss Agate is a gem from tin veins.",
-        "Corwyn's spare Linen and Wool cover the cloth."
+        "Linen is covered. Wool is also on Corwyn's Tailoring list, so the same cloth is not free for both."
       ]
     }
   },
